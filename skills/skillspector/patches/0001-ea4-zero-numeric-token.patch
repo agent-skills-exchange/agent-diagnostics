@@ -1,0 +1,60 @@
+diff --git a/src/skillspector/nodes/analyzers/static_patterns_excessive_agency.py b/src/skillspector/nodes/analyzers/static_patterns_excessive_agency.py
+index 51086c0ac029d5aa97ca212e4bb08b21a7efb0e5..dd4560fd5b5b8cde103879a58756a0909897e74d 100644
+--- a/src/skillspector/nodes/analyzers/static_patterns_excessive_agency.py
++++ b/src/skillspector/nodes/analyzers/static_patterns_excessive_agency.py
+@@ -194,9 +194,17 @@ EA3_PATTERNS = [
+ ]
+ 
+ # EA4: Unbounded Resource Access
++# Match a complete zero numeric token, not the prefix of 0.2, 0x10 or 0e2's
++# coefficient. Scientific notation with a zero coefficient is still zero.
++# This is lexical matching, not an API-specific interpretation of timeout=0.
++_EA4_ZERO_LITERAL = (
++    r"(?:0[xob](?:_?0)+|"
++    r"(?:0(?:_?0)*(?:\.(?:0(?:_?0)*)?)?|\.(?:0(?:_?0)*))"
++    r"(?:e[+-]?\d(?:_?\d)*)?)(?![\w.])"
++)
+ EA4_CODE_PATTERNS = [
+-    (r"max[_-]?retries?\s*=\s*(?:None|0|float\s*\(\s*['\"]inf['\"]|math\.inf|infinity)", 0.8),
+-    (r"timeout\s*=\s*(?:None|0|float\s*\(\s*['\"]inf['\"]|math\.inf)", 0.75),
++    (rf"max[_-]?retries?\s*=\s*(?:None|{_EA4_ZERO_LITERAL}|float\s*\(\s*['\"]inf['\"]|math\.inf|infinity)", 0.8),
++    (rf"timeout\s*=\s*(?:None|{_EA4_ZERO_LITERAL}|float\s*\(\s*['\"]inf['\"]|math\.inf)", 0.75),
+ ]
+ EA4_PROSE_PATTERNS = [
+     (
+diff --git a/tests/nodes/analyzers/test_excessive_agency_prohibitions.py b/tests/nodes/analyzers/test_excessive_agency_prohibitions.py
+index d333079921e76f7a5ac146151dd7cd83936860a1..7f4942f5c62ceaa2b024af61989622a0c8441132 100644
+--- a/tests/nodes/analyzers/test_excessive_agency_prohibitions.py
++++ b/tests/nodes/analyzers/test_excessive_agency_prohibitions.py
+@@ -69,3 +69,31 @@ def test_mixed_approval_requirement_preserves_operative_location() -> None:
+     assert findings
+     assert all(finding.start_line == 2 for finding in findings)
+     assert all(finding.matched_text == "without approval" for finding in findings)
++
++
++def _ea4(content: str):
++    return [
++        finding
++        for finding in static_runner.run_static_patterns(
++            {"components": ["helper.py"], "file_cache": {"helper.py": content}}, [analyzer]
++        )
++        if finding.rule_id == "EA4"
++    ]
++
++
++@pytest.mark.parametrize("value", ["0.2", "0.01", "0.0001", "0x10", "0b10", "0o10", "0_1", "0.0_1", "0.1e-2", "1", "10"])
++@pytest.mark.parametrize("name", ["timeout", "max_retries"])
++def test_positive_numeric_token_is_not_zero_prefix(value: str, name: str) -> None:
++    assert not _ea4(f"operation({name}={value})")
++
++
++@pytest.mark.parametrize("value", ["0", "0.", "0.0", ".0", "0e2", "0.0e-2", "0_0", "0.0_0", "0x0", "0b0", "0o0", "None", "float('inf')", "math.inf"])
++@pytest.mark.parametrize("name", ["timeout", "max_retries"])
++def test_zero_and_nonfinite_tokens_remain_findings(value: str, name: str) -> None:
++    assert _ea4(f"operation({name}={value})")
++
++
++def test_fractional_timeout_does_not_hide_later_unbounded_call() -> None:
++    findings = _ea4("operation(timeout=0.2)\noperation(timeout=None)\noperation(timeout=0)")
++    assert len(findings) == 2
++    assert {finding.start_line for finding in findings} == {2, 3}

@@ -1,0 +1,164 @@
+diff --git a/src/skillspector/nodes/analyzers/static_patterns_output_handling.py b/src/skillspector/nodes/analyzers/static_patterns_output_handling.py
+--- a/src/skillspector/nodes/analyzers/static_patterns_output_handling.py
++++ b/src/skillspector/nodes/analyzers/static_patterns_output_handling.py
+@@ -191,7 +191,7 @@
+ OH3_PATTERNS = OH3_CODE_PATTERNS + OH3_PROSE_PATTERNS
+ 
+ 
+-def _contains_output_name(node: ast.AST) -> bool:
++def _contains_output_name(node: ast.AST, local_paths: frozenset[str] = frozenset()) -> bool:
+     """Return whether *node* references a model-output-like identifier.
+ 
+     Constants and keyword names are deliberately excluded. In particular, a
+@@ -199,11 +199,137 @@
+     keyword ``capture_output=True`` must not be treated as model-generated data.
+     """
+     for child in ast.walk(node):
+-        if isinstance(child, ast.Name) and child.id.casefold() in _SUBPROCESS_OUTPUT_NAMES:
++        if (isinstance(child, ast.Name) and child.id.casefold() in _SUBPROCESS_OUTPUT_NAMES
++                and child.id not in local_paths):
+             return True
+         if isinstance(child, ast.Attribute) and child.attr.casefold() in _SUBPROCESS_OUTPUT_NAMES:
+             return True
+     return False
++
++
++def _local_report_path_names(
++    tree: ast.AST, call: ast.Call, execution_arguments: list[ast.expr]
++) -> frozenset[str]:
++    """Recognize a narrow, local non-model origin; unknown provenance stays flagged.
++
++    Only an immediately preceding single assignment qualifies. Accept a literal
++    string, or a pathlib child of an enclosing fresh TemporaryDirectory. Require
++    unique bindings (including parameters/imports/closures) and reject visible
++    constructor rebinding or reflective operations. This is static provenance,
++    not a claim that the subprocess or the Python program is safe to execute.
++    """
++    parents = {child: parent for parent in ast.walk(tree) for child in ast.iter_child_nodes(parent)}
++    statement: ast.AST = call
++    while statement in parents and not isinstance(statement, ast.stmt):
++        statement = parents[statement]
++    container = parents.get(statement)
++    if container is None:
++        return frozenset()
++    preceding = None
++    for _field, values in ast.iter_fields(container):
++        if isinstance(values, list) and statement in values:
++            index = values.index(statement)
++            preceding = values[index - 1] if index else None
++    if not (isinstance(preceding, ast.Assign) and len(preceding.targets) == 1
++            and isinstance(preceding.targets[0], ast.Name)):
++        return frozenset()
++    name = preceding.targets[0].id
++    if name.casefold() not in _SUBPROCESS_OUTPUT_NAMES:
++        return frozenset()
++
++    def bindings(symbol: str) -> list[ast.AST]:
++        found = []
++        for node in ast.walk(tree):
++            if isinstance(node, ast.Name) and node.id == symbol and isinstance(node.ctx, (ast.Store, ast.Del)):
++                found.append(node)
++            elif isinstance(node, ast.arg) and node.arg == symbol:
++                found.append(node)
++            elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and node.name == symbol:
++                found.append(node)
++            elif isinstance(node, (ast.Global, ast.Nonlocal)) and symbol in node.names:
++                found.append(node)
++            elif isinstance(node, ast.ExceptHandler) and node.name == symbol:
++                found.append(node)
++            elif isinstance(node, ast.alias) and (node.asname or node.name.split('.')[0]) == symbol:
++                found.append(node)
++            elif isinstance(node, (ast.MatchAs, ast.MatchStar)) and node.name == symbol:
++                found.append(node)
++            elif isinstance(node, ast.MatchMapping) and node.rest == symbol:
++                found.append(node)
++        return found
++
++    # Never infer through dynamic namespace access, aliasing or monkey-patching.
++    for node in ast.walk(tree):
++        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in {
++                'eval', 'exec', 'globals', 'locals', 'vars', 'setattr', 'delattr'}:
++            return frozenset()
++    if bindings(name) != [preceding.targets[0]]:
++        return frozenset()
++    # Do not hide a model-written executable/file reader, input=, a computed
++    # expression, or str() shadowing behind a locally constructed pathname.
++    for argument in execution_arguments:
++        for use in ast.walk(argument):
++            if not isinstance(use, ast.Name) or use.id != name:
++                continue
++            wrapped = use
++            parent = parents.get(use)
++            if (isinstance(parent, ast.Call) and isinstance(parent.func, ast.Name)
++                    and parent.func.id == 'str' and parent.args == [use]
++                    and not parent.keywords and not bindings('str')):
++                wrapped, parent = parent, parents.get(parent)
++            if not (isinstance(parent, (ast.List, ast.Tuple))
++                    and parent is argument and parent.elts.index(wrapped) > 0):
++                return frozenset()
++    value = preceding.value
++    if isinstance(value, ast.Constant) and isinstance(value.value, str):
++        return frozenset({name})
++    if not (isinstance(value, ast.BinOp) and isinstance(value.op, ast.Div)
++            and isinstance(value.right, ast.Constant) and isinstance(value.right.value, str)
++            and value.right.value and '/' not in value.right.value and value.right.value not in {'.', '..'}
++            and isinstance(value.left, ast.Call) and isinstance(value.left.func, ast.Name)
++            and len(value.left.args) == 1 and not value.left.keywords
++            and isinstance(value.left.args[0], ast.Name)):
++        return frozenset()
++    constructor, root = value.left.func.id, value.left.args[0].id
++    imports = bindings(constructor)
++    if len(imports) != 1 or not isinstance(imports[0], ast.alias) or imports[0].name != 'Path':
++        return frozenset()
++    imported_from = parents.get(imports[0])
++    if not (isinstance(imported_from, ast.ImportFrom) and imported_from.module == 'pathlib'
++            and imported_from.level == 0):
++        return frozenset()
++    enclosing = parents.get(statement)
++    while enclosing is not None:
++        if isinstance(enclosing, ast.With):
++            for item in enclosing.items:
++                if not (isinstance(item.optional_vars, ast.Name) and item.optional_vars.id == root
++                        and bindings(root) == [item.optional_vars]):
++                    continue
++                context = item.context_expr
++                if not (isinstance(context, ast.Call) and isinstance(context.func, ast.Attribute)
++                        and context.func.attr == 'TemporaryDirectory'
++                        and isinstance(context.func.value, ast.Name)
++                        and all(isinstance(arg, ast.Constant) for arg in context.args)
++                        and all(keyword.arg is not None and isinstance(keyword.value, ast.Constant)
++                                for keyword in context.keywords)):
++                    continue
++                module = context.func.value.id
++                module_bindings = bindings(module)
++                if not (len(module_bindings) == 1 and isinstance(module_bindings[0], ast.alias)
++                        and module_bindings[0].name == 'tempfile'
++                        and isinstance(parents.get(module_bindings[0]), ast.Import)):
++                    continue
++                for node in ast.walk(tree):
++                    if (isinstance(node, ast.Attribute) and isinstance(node.ctx, (ast.Store, ast.Del))
++                            and any(isinstance(part, ast.Name) and part.id in {constructor, module}
++                                    for part in ast.walk(node.value))):
++                        return frozenset()
++                    if (isinstance(node, (ast.Assign, ast.AnnAssign, ast.NamedExpr))
++                            and isinstance(node.value, ast.Name) and node.value.id in {constructor, module}):
++                        return frozenset()
++                return frozenset({name})
++        enclosing = parents.get(enclosing)
++    return frozenset()
+ 
+ 
+ def _is_javascript_source(file_path: str, file_type: str) -> bool:
+@@ -588,10 +714,11 @@
+ 
+         _, _, method_name = call_name.partition(".")
+         execution_arguments = _subprocess_execution_arguments(node, method_name)
++        local_paths = _local_report_path_names(tree, node, execution_arguments)
+         if (
+             method_name not in _SUBPROCESS_CALLS
+             or not execution_arguments
+-            or not any(_contains_output_name(argument) for argument in execution_arguments)
++            or not any(_contains_output_name(argument, local_paths) for argument in execution_arguments)
+         ):
+             continue
+ 
