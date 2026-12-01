@@ -3,7 +3,8 @@
   "features": [
     "guidance",
     "static-scan",
-    "frozen-recovery"
+    "frozen-recovery",
+    "reviewed-source-changes"
   ],
   "platforms": [
     {
@@ -38,7 +39,8 @@
       ],
       "applies_to": [
         "static-scan",
-        "frozen-recovery"
+        "frozen-recovery",
+        "reviewed-source-changes"
       ],
       "support": {
         "status": "declared",
@@ -49,6 +51,15 @@
   "hosts": [],
   "software": [
     {
+      "id": "git",
+      "kind": "tool",
+      "version": {"scheme": "none", "constraint": ""},
+      "required": true,
+      "applies_to": ["reviewed-source-changes"],
+      "platforms": ["linux-static"],
+      "installation": {"method": "preinstalled", "package": "git", "source": "https://git-scm.com/", "instructions": "overlays.md"}
+    },
+    {
       "id": "python3",
       "kind": "runtime",
       "version": {
@@ -58,7 +69,8 @@
       "required": true,
       "applies_to": [
         "static-scan",
-        "frozen-recovery"
+        "frozen-recovery",
+        "reviewed-source-changes"
       ],
       "platforms": [
         "linux-static"
@@ -92,6 +104,15 @@
       }
     },
     {
+      "id": "pytest",
+      "kind": "tool",
+      "version": {"scheme": "pep440", "constraint": "==9.1.1"},
+      "required": true,
+      "applies_to": ["reviewed-source-changes"],
+      "platforms": ["linux-static"],
+      "installation": {"method": "manual", "package": "pytest", "source": "https://github.com/NVIDIA/skillspector/tree/aadffa3c4284877924df1b63e559ec3e8318281c", "instructions": "overlays.md"}
+    },
+    {
       "id": "uv",
       "kind": "tool",
       "version": {"scheme": "exact", "constraint": "0.9.10"},
@@ -119,6 +140,7 @@
   ],
   "credentials": [],
   "lockfiles": [
+    {"path": "upstream.overlays.json", "sha256": "585098576857d18873cca9b96f16c26f711c56e0c53c4723e04bd781c456ecb2", "format": "reviewed-upstream-changes", "applies_to": ["reviewed-source-changes"]},
     {"path": "build-requirements.txt", "sha256": "ea8be88172e06228b5b37da51b9002a0a567555ddd88fd7bb0c56587a8c6ea3b", "format": "pip-requirements", "applies_to": ["frozen-recovery"]}
   ]
 }

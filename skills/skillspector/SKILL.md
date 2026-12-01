@@ -21,6 +21,10 @@ Apache-2.0 software, not an upstream Agent Skill copied into this repository.
 Do not install a floating branch, enable its MCP globally or invoke paid/LLM
 analysis by default. Fetching, reviewing, installing and executing are distinct.
 
+Optional [reviewed corrections](overlays.md) are exact, hash-bound change sets
+against that pinned source, not a second scanner or an automatic upgrade. Their
+presence grants no installation authority or release-gate exception.
+
 The first-party [runner](scripts/static_scan.py) scans a temporary isolated copy,
 never cleans the source tree and rejects symlinks and bytecode before scanning.
 It requires an explicit host-approved score threshold and scanner executable.

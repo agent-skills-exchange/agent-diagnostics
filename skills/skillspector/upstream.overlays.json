@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "base_lock": "upstream.lock.json",
+  "repository": "https://github.com/NVIDIA/skillspector",
+  "commit": "aadffa3c4284877924df1b63e559ec3e8318281c",
+  "status": "development-reviewed-not-adopted",
+  "automatic_application": false,
+  "changes": [
+    {
+      "id": "ea4-zero-numeric-token",
+      "patch": "patches/0001-ea4-zero-numeric-token.patch",
+      "sha256": "67f453f56e3199c00c051983d12d092b9c0ae305e51afe592c6fc3cdcdbf878e",
+      "license": "Apache-2.0",
+      "license_file": "patches/LICENSE-APACHE-2.0.txt",
+      "files": [
+        {
+          "path": "src/skillspector/nodes/analyzers/static_patterns_excessive_agency.py",
+          "before_sha256": "8ebd1df19bd88d7c5d1fc6c035191433dd425e14604ad7286fab25d755482edf",
+          "after_sha256": "9f903566dd9bfb1c61d854110b908d1b6c44cb294fcca603579f49fedb893c39"
+        },
+        {
+          "path": "tests/nodes/analyzers/test_excessive_agency_prohibitions.py",
+          "before_sha256": "8ae0cd0d042e191928cb894cc4671540ac7c1c853bd2c7186b3ba04920d6a760",
+          "after_sha256": "00bac24dfb966e145ec382f20f2ea7327c51615a425b5d94b8349f353d2f16c4"
+        }
+      ],
+      "purpose": "Match complete zero numeric tokens rather than prefixes of positive numbers; preserve genuine zero/nonfinite findings. No API-wide timeout-zero exemption, severity, score, threshold or coverage change.",
+      "regression_file": "tests/nodes/analyzers/test_excessive_agency_prohibitions.py"
+    },
+    {
+      "id": "oh1-local-output-path-provenance",
+      "patch": "patches/0002-oh1-local-output-path-provenance.patch",
+      "sha256": "50ded4b6e975a587207ff711a5c6b932be64684da7cb64c0aa1cdf6953cdf407",
+      "license": "Apache-2.0",
+      "license_file": "patches/LICENSE-APACHE-2.0.txt",
+      "files": [
+        {
+          "path": "src/skillspector/nodes/analyzers/static_patterns_output_handling.py",
+          "operation": "modify",
+          "before_sha256": "ff622bf7ce36669adefeb600d9f42b8210ea2a8efdca5761684f325dbffcf94d",
+          "after_sha256": "f442e57180af135fe86d969a81127f8c2802519be7bbd51479e4f98148fc4096"
+        }
+      ],
+      "test_sources": [
+        {
+          "source": "regressions/test_output_path_provenance.py",
+          "path": "tests/nodes/analyzers/test_output_path_provenance.py",
+          "sha256": "48f5113ca04cc70d35c65d15d980fc619c381d56ff22e8c3438b7715344ec0c2",
+          "license": "Apache-2.0",
+          "destination_must_be_absent": true
+        }
+      ],
+      "purpose": "Distinguish immediately assigned literal or fresh temporary local report-path values from name-only model-output guesses. Unique bindings and constrained argv use; unknown origins, input/executable sinks, file readers and visible rebinding remain flagged. No whole-program safety or filesystem-taint claim.",
+      "regression_file": "tests/nodes/analyzers/test_output_path_provenance.py"
+    }
+  ]
+}
