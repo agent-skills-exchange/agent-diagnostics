@@ -1,0 +1,19 @@
+{
+  "format": "agent-skill-collection-v1",
+  "status": "source-index",
+  "skills": {
+    "log-analysis": {
+      "manifest": "skills/log-analysis/dependencies.json"
+    },
+    "token-budget": {
+      "manifest": "skills/token-budget/dependencies.json"
+    },
+    "skillspector": {
+      "manifest": "skills/skillspector/dependencies.json"
+    }
+  },
+  "development": {
+    "python": ">=3.11",
+    "dependencies": "standard-library-only"
+  }
+}

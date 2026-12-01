@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "features": [
+    "guidance",
+    "static-scan",
+    "frozen-recovery"
+  ],
+  "platforms": [
+    {
+      "id": "instruction-only",
+      "os": "any",
+      "distribution": "any",
+      "version": {
+        "scheme": "none",
+        "constraint": ""
+      },
+      "architectures": [
+        "any"
+      ],
+      "applies_to": [
+        "guidance"
+      ],
+      "support": {
+        "status": "declared",
+        "evidence": []
+      }
+    },
+    {
+      "id": "linux-static",
+      "os": "linux",
+      "distribution": "any",
+      "version": {
+        "scheme": "none",
+        "constraint": ""
+      },
+      "architectures": [
+        "any"
+      ],
+      "applies_to": [
+        "static-scan",
+        "frozen-recovery"
+      ],
+      "support": {
+        "status": "declared",
+        "evidence": []
+      }
+    }
+  ],
+  "hosts": [],
+  "software": [
+    {
+      "id": "python3",
+      "kind": "runtime",
+      "version": {
+        "scheme": "pep440",
+        "constraint": ">=3.12,<3.16"
+      },
+      "required": true,
+      "applies_to": [
+        "static-scan",
+        "frozen-recovery"
+      ],
+      "platforms": [
+        "linux-static"
+      ],
+      "installation": {
+        "method": "preinstalled",
+        "package": "python3",
+        "source": "https://www.python.org/",
+        "instructions": "setup.md"
+      }
+    },
+    {
+      "id": "skillspector",
+      "kind": "tool",
+      "version": {
+        "scheme": "pep440",
+        "constraint": "==2.13.7"
+      },
+      "required": true,
+      "applies_to": [
+        "static-scan"
+      ],
+      "platforms": [
+        "linux-static"
+      ],
+      "installation": {
+        "method": "manual",
+        "package": "skillspector",
+        "source": "https://github.com/NVIDIA/skillspector/tree/aadffa3c4284877924df1b63e559ec3e8318281c",
+        "instructions": "setup.md"
+      }
+    },
+    {
+      "id": "uv",
+      "kind": "tool",
+      "version": {"scheme": "exact", "constraint": "0.9.10"},
+      "required": true,
+      "applies_to": ["frozen-recovery"],
+      "platforms": ["linux-static"],
+      "installation": {"method": "preinstalled", "package": "uv", "source": "https://github.com/astral-sh/uv", "instructions": "recovery.md"}
+    },
+    {
+      "id": "bubblewrap",
+      "kind": "tool",
+      "version": {"scheme": "exact", "constraint": "0.11.1"},
+      "required": true,
+      "applies_to": ["frozen-recovery"],
+      "platforms": ["linux-static"],
+      "installation": {"method": "preinstalled", "package": "bubblewrap", "source": "https://github.com/containers/bubblewrap", "instructions": "recovery.md"}
+    }
+  ],
+  "skills": [],
+  "network": [
+    {"id": "optional-advisory-lookup", "destination": "https://api.osv.dev/v1", "purpose": "Upstream may attempt public advisory checks for dependency manifests; offline failure remains incomplete evidence, not clean coverage.", "required": false, "applies_to": ["static-scan"]},
+    {"id": "upstream-source", "destination": "https://github.com/NVIDIA/skillspector", "purpose": "Retrieve the exact pinned source during isolated recovery.", "required": true, "applies_to": ["frozen-recovery"]},
+    {"id": "python-index", "destination": "https://pypi.org/simple", "purpose": "Resolve artifacts already fixed by the upstream lock.", "required": true, "applies_to": ["frozen-recovery"]},
+    {"id": "python-wheels", "destination": "https://files.pythonhosted.org", "purpose": "Retrieve hash-bound wheels during isolated recovery.", "required": true, "applies_to": ["frozen-recovery"]}
+  ],
+  "credentials": [],
+  "lockfiles": [
+    {"path": "build-requirements.txt", "sha256": "ea8be88172e06228b5b37da51b9002a0a567555ddd88fd7bb0c56587a8c6ea3b", "format": "pip-requirements", "applies_to": ["frozen-recovery"]}
+  ]
+}
