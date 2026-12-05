@@ -13,3 +13,5 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -I -m unittest discover -s tests -v
+      - name: Managed scanner offline regression (no host services)
+        run: python3 -I -B tests/managed/run_tests.py --mode unit --evidence-root "$RUNNER_TEMP/managed-scanner-unit"

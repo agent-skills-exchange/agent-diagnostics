@@ -1,23 +1,23 @@
 {
   "format": "review-candidate-upstream-lock-v1",
   "repository": "https://github.com/NVIDIA/skillspector",
-  "commit": "aadffa3c4284877924df1b63e559ec3e8318281c",
-  "version": "2.13.7",
+  "commit": "9af01233e8f77a83c230829787e243e56d5c24e7",
+  "version": "2.13.9",
   "license": "Apache-2.0",
   "files": {
     "pyproject.toml": {
-      "git_blob": "1d546da058a1c9e47f4dc785991ca4e3f2b42bc0",
-      "sha256": "bc1eda5d485f4fca79a6e08d9f947cb7c5f5b2b887b7e962cda1d59fbf2b4946"
+      "git_blob": "deba01f9c32322c240698f04c1a080ddb4c128b8",
+      "sha256": "8a3566c4d2135b0da5364ee84125775d57553c62d624ffcdfbc5b7e79bc70e0f"
     },
     "uv.lock": {
-      "git_blob": "4f4be1d605cb4042e92b77d8543203a42c78afe6",
-      "sha256": "7ee8a17e00624a76a401884f6511db6c0d6bf61e73895b21508e15f5801f98a4"
+      "git_blob": "47e9957e85284af6b69a019c417c69f3f998a008",
+      "sha256": "ca01669235640b076e85c32cfbc0960fcb85af51807ef52f382d9a39267602d3"
     },
     "LICENSE": {
       "git_blob": "48afca9e235dc4e1c05cf1aca7b111328ce6fa86",
       "sha256": "9f8785b47596b2993a17a3fa8d747ae63126a2c5e80a9e77195a907273d71839"
     }
   },
-  "validation": "Linux x86_64/Python 3.13 same-laptop frozen recovery and synthetic scan validated; applicable host release rules remain separate",
-  "note": "Integrity referents, not a declaration of reviewed/safe transitive dependencies. No upstream implementation is bundled; no floating-install fallback."
+  "validation": "Exact source/lock/LICENSE Git blobs and SHA256 verified; managed synthetic qualification recorded separately. No installation authority.",
+  "note": "Upstream is not vendored; host-specific configuration, approvals and evidence remain private."
 }

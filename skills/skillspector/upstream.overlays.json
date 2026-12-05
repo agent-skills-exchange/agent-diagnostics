@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "base_lock": "upstream.lock.json",
+  "base_lock": "upstream.2.13.7.lock.json",
   "repository": "https://github.com/NVIDIA/skillspector",
   "commit": "aadffa3c4284877924df1b63e559ec3e8318281c",
   "status": "development-reviewed-not-adopted",

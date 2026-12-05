@@ -1,4 +1,9 @@
-# Frozen upstream recovery
+# Historical 2.13.7 upstream recovery
+
+This retained recipe applies only to [the historical 2.13.7 lock](upstream.2.13.7.lock.json),
+not the current managed 2.13.9 entrypoints. Use [managed scanning](managed.md)
+for the current feature. Neither the old recipe nor optional overlay metadata
+authorises activation. Version-specific observations below are retained as history.
 
 Validated on Linux x86_64, CPython 3.13.9, uv 0.9.10 and bubblewrap 0.11.1.
 This is a same-laptop isolated recovery test, not a second-machine/headless
@@ -6,7 +11,7 @@ commissioning result or an independent security approval.
 
 ## Inputs and bounds
 
-Retrieve the exact commit in upstream.lock.json into a fresh isolated checkout.
+Retrieve the exact commit in upstream.2.13.7.lock.json into a fresh isolated checkout.
 Verify its commit, clean tracked tree and all three recorded Git blobs/SHA-256
 identities. The upstream lock contains 166 package records; all external records
 have PyPI sources and artifact hashes. Its non-development runtime selected 73

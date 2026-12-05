@@ -22,10 +22,14 @@ Do not install a floating branch, enable its MCP globally or invoke paid/LLM
 analysis by default. Fetching, reviewing, installing and executing are distinct.
 
 Optional [reviewed corrections](overlays.md) are exact, hash-bound change sets
-against that pinned source, not a second scanner or an automatic upgrade. Their
+against the historical 2.13.7 source lock, not the current 2.13.9 runtime,
+a second scanner or an automatic upgrade. Their
 presence grants no installation authority or release-gate exception.
 
-The first-party [runner](scripts/static_scan.py) scans a temporary isolated copy,
+Read [managed scanning](managed.md) for the explicit Linux runtime/containment
+inputs and qualification limits. The first-party [runner](scripts/static_scan.py)
+is a baseline-free facade over the same managed pipeline as the multi-target
+wrapper. It scans a temporary isolated copy,
 never cleans the source tree and rejects symlinks and bytecode before scanning.
 It requires an explicit host-approved score threshold and scanner executable.
 It does not read host suppression baselines or create a baseline to pass a gate.
@@ -37,7 +41,7 @@ silently pulled from a laptop.
 Run with Python 3.11+ after separately provisioning the pinned scanner:
 
 ```text
-python3 scripts/static_scan.py --scanner /approved/env/bin/skillspector --max-score HOST_THRESHOLD --timeout-seconds HOST_TIMEOUT --report /private/new-report.json /candidate/skill
+python3 -I -B scripts/static_scan.py --scanner /approved/env/bin/skillspector --max-score HOST_THRESHOLD --timeout-seconds HOST_TIMEOUT --report /private/new-report.json /candidate/skill
 ```
 
 Missing reports, failed/incomplete execution or coverage, malformed schemas,

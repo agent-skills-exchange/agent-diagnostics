@@ -1,37 +1,30 @@
 # Optional static scanner setup
 
-Guidance has no runtime dependency. The runner needs Python 3.11+; the pinned
-upstream scanner needs Python >=3.12,<3.16 and the full dependencies recorded in
-its upstream pyproject.toml and uv.lock. See [lock](upstream.lock.json).
-No provider account or credential is needed. The pinned scanner can attempt
-public advisory lookups for dependency manifests; an enforced offline run then
-reports incomplete coverage. Do not equate --no-llm with no network, enable
-egress to clear the failure, or interpret a failed lookup as clean evidence.
+Guidance needs no service or account. Current operational entrypoints use the
+single [managed pipeline](managed.md), which requires Linux/systemd/cgroup-v2,
+bubblewrap and the declared shell/runtime dependencies. Python 3.11+ runs the
+integration; upstream requires >=3.12,<3.16 with its complete frozen dependency
+closure. Use the exact [2.13.9 lock](upstream.lock.json), not a floating install.
 
-Do not use a floating uv tool install command. Under the host's actual permission,
-retrieve exactly the recorded upstream commit into an isolated environment and
-verify the recorded Git blobs and SHA-256 digests before setup. Review its
-transitive lock and build requirements before installation. Use a frozen lock;
-stop on resolution drift rather than silently updating. Scanner provisioning is
-not performed by this package. No automatic fallback or network enablement.
+Provisioning and installation are separately approved host operations. Verify
+the recorded source commit, Git blobs and SHA256 identities before provisioning;
+review its uv.lock and separately hash-pinned build requirements. No upstream
+source is vendored. Existing optional corrections and the older recovery recipe
+remain tied to the historical 2.13.7 lock, not a 2.13.9 patch path.
 
-Use the absolute executable from that environment, the host's explicit score
-threshold and workload timeout, and a new private report filename. See SKILL.md.
-The report is private mode 0600 and never overwritten. Raw scanner output is not
-sent to the model. The JSON summary contains counts/score only. A timeout or
-malformed/missing report is failure; a reserved report may remain empty on error.
-Do not treat an empty artifact as a successful scan.
+Supply explicit approved scanner/runtime roots, selected sources, host-approved
+threshold/timeout and a new private report/evidence destination. Managed limits,
+read-only/no-network namespace, source identity and strict report/coverage gates
+remain mandatory. Missing controls or dependencies fail without a broader
+privilege/network fallback. --no-llm alone never proves no network access.
 
-The temporary copy is not a hostile-code sandbox. The approved scanner must run
-inside host-enforced filesystem/network/privacy controls; --no-llm alone does not
-prove it never accesses a network. Keep the candidate stable during acquisition;
-a hostile concurrent writer or compromised kernel is outside this adapter's
-same-user snapshot guarantee. The runner does not attest installed executable
-identity; the host must verify its environment/pin before use.
+The baseline-free facade refuses candidate baselines. Only the multi-target
+interface can forward an existing host-approved baseline; neither interface
+authorises creating one to clear findings. No source cleanup or model enrichment.
+Reports and evidence remain private; the summary is locally constructed.
 
-See [frozen recovery](recovery.md) for the validated Linux/Python3.13 recipe,
-locked build dependencies, synthetic fixture and exact limits. Packaging/fake
-tests alone still prove no upstream integration; the separate isolated real scan
-provides that bounded evidence. Applicable release review, finding triage and
-host compatibility remain required under the host's actual controls. Synthetic
-recovery does not itself authorize enabling the feature or waive any gate.
+A successful static scan is not installation permission or proof of safety.
+Record exact platform, source/runtime identity, test coverage and unqualified
+features. Clean package recovery using an existing scanner is not empty-machine
+scanner provisioning, live cutover or active-chat reload. See managed.md for
+commands and the exact boundary; historical recovery.md is not the current recipe.
