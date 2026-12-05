@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 
 RUNNER = Path(__file__).resolve().parents[1] / "skills/skillspector/scripts/static_scan.py"
 spec = importlib.util.spec_from_file_location("static_scan", RUNNER)
@@ -12,10 +13,17 @@ spec.loader.exec_module(adapter)
 
 class ReportTests(unittest.TestCase):
     def report(self, score=0, issues=None):
-        return {"risk_assessment": {"score": score}, "issues": issues or [],
+        return {"risk_assessment": {"score": score, "severity": "LOW"}, "issues": issues or [],
+                "suppressed_count": 0, "suppressed": [],
                 "execution_successful": True,
                 "analysis_completeness": {"execution_successful": True, "is_complete": True,
-                                          "total_components": 1, "scanned_components": 1}}
+                                          "status": "complete", "total_components": 1, "scanned_components": 1,
+                                          "fully_inspected_files": 1, "partially_inspected_files": 0,
+                                          "entirely_uninspected_files": 0, "ledger_exceptions": [],
+                                          "scope_exclusions": [], "limitations": [],
+                                          "analyzer_statuses": [{"analyzer_id": "synthetic", "status": "completed",
+                                          "planned_work": 1, "completed": 1, "partial": 0, "skipped": 0,
+                                          "failed": 0, "unaccounted": 0}]}}
 
     def test_clean(self):
         self.assertTrue(adapter.validate_report(self.report(), 50)["passed"])
@@ -89,13 +97,20 @@ class ReportTests(unittest.TestCase):
                 + repr(json.dumps(report)) + ")\nraise SystemExit(" + str(code) + ")\n")
             fake.chmod(0o700)
             saved = root / "raw.json"
-            verdict = adapter.scan(source, fake, 50, 10, saved)
+            def managed_double(*args, **kwargs):
+                checked = adapter.validate_report(report, 50)
+                saved.write_text(json.dumps(report))
+                return {"returncode": 0 if checked["passed"] and code == 0 else 1,
+                        "reason": None, "stopped": True, "runtime_removed": True}
+            with mock.patch.object(adapter.managed, 'run_job', side_effect=managed_double) as backend:
+                verdict = adapter.scan(source, fake, 50, 10, saved)
+                self.assertEqual(backend.call_count, 1)
             self.assertEqual(json.loads(saved.read_text()), report)
             self.assertEqual(saved.stat().st_mode & 0o777, 0o600)
             self.assertEqual((source / "SKILL.md").read_text(), "synthetic candidate")
             return verdict
 
-    def test_fake_scanner_success(self):
+    def test_fake_managed_backend_success(self):
         self.assertTrue(self.execute_fake(self.report())["passed"])
 
     def test_nonzero_cannot_be_green(self):
@@ -129,8 +144,9 @@ class ReportTests(unittest.TestCase):
             source.mkdir()
             (source / "SKILL.md").write_text("synthetic")
             report = root / "report.json"
-            with self.assertRaises(ValueError):
-                adapter.scan(source, Path("/usr/bin/true"), 50, 1, report)
+            with mock.patch.object(adapter.managed, 'run_job', return_value={"returncode": 1, "reason": "JOB_FAILURE", "stopped": True, "runtime_removed": True}):
+                with self.assertRaises(ValueError):
+                    adapter.scan(source, Path("/usr/bin/true"), 50, 1, report)
             self.assertEqual(report.read_bytes(), b"")
 
     def test_malformed_scanner_report_fails_closed(self):

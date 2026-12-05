@@ -15,4 +15,13 @@ First-party code is GPL-3.0-only; NVIDIA SkillSpector retains Apache-2.0.
 Release acceptance: see docs/release-checklist.md. Source availability alone
 is not proof of installation or runtime adoption.
 
+Current scanner support targets separately provisioned NVIDIA SkillSpector2.13.9.
+The optional Linux/systemd managed pipeline provides read-only/no-network
+snapshots, bounded jobs, strict report/coverage/risk validation, private evidence
+and passive findings. The static-scan CLI is a baseline-free facade over that
+same implementation. See [managed scanning](skills/skillspector/managed.md).
+Older2.13.7 correction metadata remains historical and nonactivated; no patch
+is applied to the current runtime. Private host settings/callers remain outside
+this package and are not switched merely by publishing source.
+
 Assisted-by: Briar.

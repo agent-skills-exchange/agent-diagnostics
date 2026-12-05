@@ -4,7 +4,8 @@
     "guidance",
     "static-scan",
     "frozen-recovery",
-    "reviewed-source-changes"
+    "reviewed-source-changes",
+    "managed-static-scan"
   ],
   "platforms": [
     {
@@ -46,6 +47,25 @@
         "status": "declared",
         "evidence": []
       }
+    },
+    {
+      "id": "linux-managed",
+      "os": "linux",
+      "distribution": "any",
+      "version": {
+        "scheme": "none",
+        "constraint": ""
+      },
+      "architectures": [
+        "any"
+      ],
+      "applies_to": [
+        "managed-static-scan"
+      ],
+      "support": {
+        "status": "declared",
+        "evidence": []
+      }
     }
   ],
   "hosts": [],
@@ -53,11 +73,23 @@
     {
       "id": "git",
       "kind": "tool",
-      "version": {"scheme": "none", "constraint": ""},
+      "version": {
+        "scheme": "none",
+        "constraint": ""
+      },
       "required": true,
-      "applies_to": ["reviewed-source-changes"],
-      "platforms": ["linux-static"],
-      "installation": {"method": "preinstalled", "package": "git", "source": "https://git-scm.com/", "instructions": "overlays.md"}
+      "applies_to": [
+        "reviewed-source-changes"
+      ],
+      "platforms": [
+        "linux-static"
+      ],
+      "installation": {
+        "method": "preinstalled",
+        "package": "git",
+        "source": "https://git-scm.com/",
+        "instructions": "overlays.md"
+      }
     },
     {
       "id": "python3",
@@ -70,10 +102,12 @@
       "applies_to": [
         "static-scan",
         "frozen-recovery",
-        "reviewed-source-changes"
+        "reviewed-source-changes",
+        "managed-static-scan"
       ],
       "platforms": [
-        "linux-static"
+        "linux-static",
+        "linux-managed"
       ],
       "installation": {
         "method": "preinstalled",
@@ -87,60 +121,226 @@
       "kind": "tool",
       "version": {
         "scheme": "pep440",
-        "constraint": "==2.13.7"
+        "constraint": "==2.13.9"
       },
       "required": true,
       "applies_to": [
-        "static-scan"
+        "static-scan",
+        "managed-static-scan"
       ],
       "platforms": [
-        "linux-static"
+        "linux-static",
+        "linux-managed"
       ],
       "installation": {
         "method": "manual",
         "package": "skillspector",
-        "source": "https://github.com/NVIDIA/skillspector/tree/aadffa3c4284877924df1b63e559ec3e8318281c",
+        "source": "https://github.com/NVIDIA/skillspector/tree/9af01233e8f77a83c230829787e243e56d5c24e7",
         "instructions": "setup.md"
       }
     },
     {
       "id": "pytest",
       "kind": "tool",
-      "version": {"scheme": "pep440", "constraint": "==9.1.1"},
+      "version": {
+        "scheme": "pep440",
+        "constraint": "==9.1.1"
+      },
       "required": true,
-      "applies_to": ["reviewed-source-changes"],
-      "platforms": ["linux-static"],
-      "installation": {"method": "manual", "package": "pytest", "source": "https://github.com/NVIDIA/skillspector/tree/aadffa3c4284877924df1b63e559ec3e8318281c", "instructions": "overlays.md"}
+      "applies_to": [
+        "reviewed-source-changes"
+      ],
+      "platforms": [
+        "linux-static"
+      ],
+      "installation": {
+        "method": "manual",
+        "package": "pytest",
+        "source": "https://github.com/NVIDIA/skillspector/tree/aadffa3c4284877924df1b63e559ec3e8318281c",
+        "instructions": "overlays.md"
+      }
     },
     {
       "id": "uv",
       "kind": "tool",
-      "version": {"scheme": "exact", "constraint": "0.9.10"},
+      "version": {
+        "scheme": "exact",
+        "constraint": "0.9.10"
+      },
       "required": true,
-      "applies_to": ["frozen-recovery"],
-      "platforms": ["linux-static"],
-      "installation": {"method": "preinstalled", "package": "uv", "source": "https://github.com/astral-sh/uv", "instructions": "recovery.md"}
+      "applies_to": [
+        "frozen-recovery"
+      ],
+      "platforms": [
+        "linux-static"
+      ],
+      "installation": {
+        "method": "preinstalled",
+        "package": "uv",
+        "source": "https://github.com/astral-sh/uv",
+        "instructions": "recovery.md"
+      }
     },
     {
       "id": "bubblewrap",
       "kind": "tool",
-      "version": {"scheme": "exact", "constraint": "0.11.1"},
+      "version": {
+        "scheme": "exact",
+        "constraint": "0.11.1"
+      },
       "required": true,
-      "applies_to": ["frozen-recovery"],
-      "platforms": ["linux-static"],
-      "installation": {"method": "preinstalled", "package": "bubblewrap", "source": "https://github.com/containers/bubblewrap", "instructions": "recovery.md"}
+      "applies_to": [
+        "frozen-recovery",
+        "managed-static-scan",
+        "static-scan"
+      ],
+      "platforms": [
+        "linux-static",
+        "linux-managed"
+      ],
+      "installation": {
+        "method": "preinstalled",
+        "package": "bubblewrap",
+        "source": "https://github.com/containers/bubblewrap",
+        "instructions": "recovery.md"
+      }
+    },
+    {
+      "id": "bash",
+      "kind": "tool",
+      "version": {
+        "scheme": "none",
+        "constraint": ""
+      },
+      "required": true,
+      "applies_to": [
+        "managed-static-scan",
+        "static-scan"
+      ],
+      "platforms": [
+        "linux-managed",
+        "linux-static"
+      ],
+      "installation": {
+        "method": "preinstalled",
+        "package": "bash",
+        "source": "https://www.gnu.org/software/bash/",
+        "instructions": "managed.md"
+      }
+    },
+    {
+      "id": "coreutils",
+      "kind": "tool",
+      "version": {
+        "scheme": "none",
+        "constraint": ""
+      },
+      "required": true,
+      "applies_to": [
+        "managed-static-scan",
+        "static-scan"
+      ],
+      "platforms": [
+        "linux-managed",
+        "linux-static"
+      ],
+      "installation": {
+        "method": "preinstalled",
+        "package": "coreutils",
+        "source": "https://www.gnu.org/software/coreutils/",
+        "instructions": "managed.md"
+      }
+    },
+    {
+      "id": "systemd",
+      "kind": "tool",
+      "version": {
+        "scheme": "none",
+        "constraint": ""
+      },
+      "required": true,
+      "applies_to": [
+        "managed-static-scan",
+        "static-scan"
+      ],
+      "platforms": [
+        "linux-managed",
+        "linux-static"
+      ],
+      "installation": {
+        "method": "preinstalled",
+        "package": "systemd",
+        "source": "https://systemd.io/",
+        "instructions": "managed.md"
+      }
     }
   ],
   "skills": [],
   "network": [
-    {"id": "optional-advisory-lookup", "destination": "https://api.osv.dev/v1", "purpose": "Upstream may attempt public advisory checks for dependency manifests; offline failure remains incomplete evidence, not clean coverage.", "required": false, "applies_to": ["static-scan"]},
-    {"id": "upstream-source", "destination": "https://github.com/NVIDIA/skillspector", "purpose": "Retrieve the exact pinned source during isolated recovery.", "required": true, "applies_to": ["frozen-recovery"]},
-    {"id": "python-index", "destination": "https://pypi.org/simple", "purpose": "Resolve artifacts already fixed by the upstream lock.", "required": true, "applies_to": ["frozen-recovery"]},
-    {"id": "python-wheels", "destination": "https://files.pythonhosted.org", "purpose": "Retrieve hash-bound wheels during isolated recovery.", "required": true, "applies_to": ["frozen-recovery"]}
+    {
+      "id": "optional-advisory-lookup",
+      "destination": "https://api.osv.dev/v1",
+      "purpose": "Upstream may attempt public advisory checks for dependency manifests; offline failure remains incomplete evidence, not clean coverage.",
+      "required": false,
+      "applies_to": [
+        "static-scan"
+      ]
+    },
+    {
+      "id": "upstream-source",
+      "destination": "https://github.com/NVIDIA/skillspector",
+      "purpose": "Retrieve the exact pinned source during isolated recovery.",
+      "required": true,
+      "applies_to": [
+        "frozen-recovery"
+      ]
+    },
+    {
+      "id": "python-index",
+      "destination": "https://pypi.org/simple",
+      "purpose": "Resolve artifacts already fixed by the upstream lock.",
+      "required": true,
+      "applies_to": [
+        "frozen-recovery"
+      ]
+    },
+    {
+      "id": "python-wheels",
+      "destination": "https://files.pythonhosted.org",
+      "purpose": "Retrieve hash-bound wheels during isolated recovery.",
+      "required": true,
+      "applies_to": [
+        "frozen-recovery"
+      ]
+    }
   ],
   "credentials": [],
   "lockfiles": [
-    {"path": "upstream.overlays.json", "sha256": "585098576857d18873cca9b96f16c26f711c56e0c53c4723e04bd781c456ecb2", "format": "reviewed-upstream-changes", "applies_to": ["reviewed-source-changes"]},
-    {"path": "build-requirements.txt", "sha256": "ea8be88172e06228b5b37da51b9002a0a567555ddd88fd7bb0c56587a8c6ea3b", "format": "pip-requirements", "applies_to": ["frozen-recovery"]}
+    {
+      "path": "upstream.lock.json",
+      "sha256": "49f8eb5aa83da9f566ffb87b7c34f898be52ca2225b8cba5882a3d9e0a7d27fd",
+      "format": "reviewed-upstream-source",
+      "applies_to": ["static-scan", "managed-static-scan", "frozen-recovery"]
+    },
+    {
+      "path": "upstream.overlays.json",
+      "sha256": "9cd9aaf2aa4b7f0da6706642506e2e5bfe8031608b18718c4c8438a46e491586",
+      "format": "reviewed-upstream-changes",
+      "applies_to": [
+        "reviewed-source-changes"
+      ]
+    },
+    {
+      "path": "build-requirements.txt",
+      "sha256": "ea8be88172e06228b5b37da51b9002a0a567555ddd88fd7bb0c56587a8c6ea3b",
+      "format": "pip-requirements",
+      "applies_to": [
+        "frozen-recovery"
+      ]
+    },
+    {
+      "path": "upstream.2.13.7.lock.json",
+      "sha256": "0731ff497ec30d0c9351617b49c031a389c79f5b5ba1d874d608283db2f1aa58"
+    }
   ]
 }

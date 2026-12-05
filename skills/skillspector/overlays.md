@@ -1,7 +1,7 @@
 # Optional reviewed upstream corrections
 
 [The overlay manifest](upstream.overlays.json) records small reproducible changes
-against the exact [upstream lock](upstream.lock.json). It does not replace that
+against the historical [2.13.7 upstream lock](upstream.2.13.7.lock.json). It does not replace that
 lock, bundle a complete scanner or enable anything automatically. Each patch
 includes its regression changes, either in the diff or as declared standalone
 Python test sources. Retained upstream copyright/licensing and

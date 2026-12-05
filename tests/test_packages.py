@@ -36,9 +36,10 @@ class PackageTests(unittest.TestCase):
                 self.assertTrue(actual.is_file(), str(path.relative_to(ROOT)) + ": " + target)
 
     def test_no_private_host_paths(self):
-        forbidden = re.compile(r"/(?:home|Users)/[^/\s]+/|/data_drive/|BWS_ACCESS_TOKEN|TELEGRAM_BOT_TOKEN")
+        # Equivalent patterns avoid matching the detector's own source literals.
+        forbidden = re.compile(r"/(?:home|Users)/[^/\s]+/|/data[_]drive/|BWS[_]ACCESS[_]TOKEN|TELEGRAM[_]BOT[_]TOKEN")
         for path in ROOT.rglob("*"):
-            if path.is_file() and path.suffix in {".md", ".json", ".yml"}:
+            if path.is_file() and path.suffix in {".md", ".json", ".yml", ".yaml", ".py", ".sh", ".toml"}:
                 self.assertIsNone(forbidden.search(path.read_text()), str(path.relative_to(ROOT)))
 
     def test_source_has_no_discovery_aliases(self):
