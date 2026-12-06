@@ -27,6 +27,10 @@ The optional [tool-I/O checker](references/tool-io.md) classifies supplied event
 and records local size metadata only when explicitly called with private storage
 and host-selected thresholds. It does not collect events or install hooks itself.
 Its legacy regexes are advisory, not authority or proof of bounded acquisition.
+The optional [large-chat diagnostics](references/large-chat.md) preserve supplied
+usage aggregation, explicit-root transcript statistics and offline-default cache
+handling with host-selected policy. Credential/native HTTP/notification adapters
+are not bundled. Reports and advisory actions are not billing or authorization.
 Missing data is unknown; do not estimate billing from file size.
 
 Separate source bytes, injected context, repeated model work, cached input and
