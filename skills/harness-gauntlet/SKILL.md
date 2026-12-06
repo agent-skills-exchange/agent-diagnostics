@@ -49,6 +49,11 @@ endpoint/model/transport/authority dependencies. There is no private inventory
 lookup or default live route. Source inclusion and test callbacks do not authorise
 model/provider operations. Read the trust/dependency limits before commissioning.
 
+The [observe-only sensor](sensor.md) retains experimental question packs, strict
+answer/advisory interpretation and explicit-input evaluation/report helpers. Model,
+client and any pricing are supplied, not discovered. Reports and fixture labels
+are not authority or permission to run a provider benchmark.
+
 Read [integration limits](continuation.md) before use and
 [conditional dependencies](dependencies.md) for the original external pin.
 The synthetic policy under repository tests is a fixture, not an installed

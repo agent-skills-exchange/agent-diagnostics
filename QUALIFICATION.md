@@ -1,5 +1,23 @@
 # Offline CI envelope source qualification
 
+## Explicit observe-only sensor source extension
+
+Preserves historical question packs, sensor decoding/advisory interpretation,
+corpus evaluation/reporting and all13 original regressions with an adapted inert
+50-case fixture. Model/client/price are explicit; missing usage is unknown.
+No provider, service, installed caller, credentials or benchmark is commissioned.
+See skills/harness-gauntlet/sensor.md for retained statistical limitations and
+the distinction between advisory labels and actual authority controls.
+
+166 local tests pass without skips (137 inherited,13 donor,16 boundary tests).
+Complete20-file managed inspection accepted needs-review: three MEDIUM findings
+(declared capabilities, literal pytest discovery, bounded sandbox subprocess)
+and one LOW fixed-name getattr, all in unchanged source. No suppression or gate
+waiver. Changed harness-gauntlet manifest passes. Whole-collection validation
+still fails on unchanged skillspector lockfiles[3] missing format/applies_to;
+this source delivery does not repair or waive scanner self-inspection.
+Actual protected CI and fresh-checkout recovery remain required before delivery.
+
 ## PR9 CI correction — acceptance still pending
 
 Initial required Ubuntu24.04 CI failed two real sandbox tests at loopback
