@@ -12,6 +12,13 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - run: python3 -I -m unittest discover -s tests -v
+      - name: Install disposable runner test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+          python3 -m venv "$RUNNER_TEMP/submission-test-venv"
+          "$RUNNER_TEMP/submission-test-venv/bin/python" -m pip install pytest==8.3.5
+      - name: Offline source and actual sandbox regressions
+        run: '"$RUNNER_TEMP/submission-test-venv/bin/python" -I -B -m unittest discover -s tests -v'
       - name: Managed scanner offline regression (no host services)
         run: python3 -I -B tests/managed/run_tests.py --mode unit --evidence-root "$RUNNER_TEMP/managed-scanner-unit"

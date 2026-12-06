@@ -7,7 +7,10 @@
     "dispatch-worker",
     "explicit-client",
     "desktop-protocol",
-    "one-shot-replay"
+    "one-shot-replay",
+    "submission-checks",
+    "explicit-model-adapter",
+    "l1-orchestration"
   ],
   "platforms": [
     {
@@ -46,7 +49,10 @@
         "managed-unix-transport",
         "dispatch-worker",
         "explicit-client",
-        "desktop-protocol"
+        "desktop-protocol",
+        "submission-checks",
+        "explicit-model-adapter",
+        "l1-orchestration"
       ],
       "support": {
         "status": "declared",
@@ -102,6 +108,71 @@
         "package": "websockets",
         "source": "https://websockets.readthedocs.io/",
         "instructions": "dependencies.md"
+      }
+    },
+    {
+      "id": "submission-python",
+      "kind": "runtime",
+      "version": {
+        "scheme": "pep440",
+        "constraint": ">=3.12"
+      },
+      "required": true,
+      "applies_to": [
+        "submission-checks",
+        "explicit-model-adapter",
+        "l1-orchestration"
+      ],
+      "platforms": [
+        "linux-transport"
+      ],
+      "installation": {
+        "method": "preinstalled",
+        "package": "python3",
+        "source": "https://www.python.org/",
+        "instructions": "submission.md"
+      }
+    },
+    {
+      "id": "submission-pytest",
+      "kind": "library",
+      "version": {
+        "scheme": "exact",
+        "constraint": "8.3.5"
+      },
+      "required": true,
+      "applies_to": [
+        "submission-checks"
+      ],
+      "platforms": [
+        "linux-transport"
+      ],
+      "installation": {
+        "method": "preinstalled",
+        "package": "pytest",
+        "source": "https://pypi.org/project/pytest/8.3.5/",
+        "instructions": "submission.md"
+      }
+    },
+    {
+      "id": "bubblewrap",
+      "kind": "tool",
+      "version": {
+        "scheme": "none",
+        "constraint": ""
+      },
+      "required": true,
+      "applies_to": [
+        "submission-checks"
+      ],
+      "platforms": [
+        "linux-transport"
+      ],
+      "installation": {
+        "method": "preinstalled",
+        "package": "bubblewrap",
+        "source": "https://github.com/containers/bubblewrap",
+        "instructions": "submission.md"
       }
     }
   ],
