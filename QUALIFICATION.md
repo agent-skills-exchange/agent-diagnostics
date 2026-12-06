@@ -1,5 +1,30 @@
 # Offline CI envelope source qualification
 
+## Explicit dispatch/client/desktop protocol extension
+
+Actual donor worker, explicit endpoint send functions and desktop tool adapter
+are now source-only components of harness-gauntlet. Constructors require supplied
+policy/controller/client inputs; no private service, pipe discovery, listener,
+registration CLI or automatic transport fallback is exported. Four applicable
+original regressions plus13 boundary tests retain103 passing offline tests.
+Only mocks, temporary SQLite and lock fixtures are used, not a live app/socket,
+provider, model or message. Python3.14 emits existing SQLite ResourceWarnings;
+passing tests do not establish leak-free lifecycle or deployment acceptance.
+
+Complete ten-file managed inspection accepted needs-review with one LOW finding:
+getattr(owner, name, None) checks callback attributes. Names come only from two
+literal tuples in the constructor, never requests or untrusted strings. These
+lookups can run host-supplied object descriptors, so callers must supply trusted
+objects; a callable object is not proof of authority. No findings suppressed.
+Custody, stopped job and runtime removal verified before publication binding.
+
+Changed harness-gauntlet manifest validates. Collection schemas still fail on
+the unchanged skillspector lockfile3 missing format/applies_to; no scanner waiver
+or whole-collection pass. Other three skill packages and existing store/managed
+transport source remain byte-identical to base. Required protected CI/merge and
+fresh remote source recovery remain delivery gates. No installation/caller/control,
+service, release/catalogue or cleanup action. See dispatch.md for operational limits.
+
 ## Explicit-policy continuation store and transport
 
 New optional harness-gauntlet source extracts the actual SQLite registry and

@@ -25,7 +25,17 @@ The [managed transport classes](scripts/continuation_transport.py) require an
 explicit socket or session factory. Constructing a real managed session connects
 and initializes it; controller methods can start a turn. Do not construct/use
 them against a live app under source-only approval. There is no home lookup,
-desktop bridge, transport fallback, daemon, installer or dispatcher in this slice.
+transport fallback, daemon or installer in this package.
+
+The [dispatch worker](scripts/continuation_dispatch.py) requires an explicit
+registry, controller and lock directory; construction starts a worker thread.
+The [client](scripts/continuation_client.py) requires one explicit endpoint and
+validation callbacks in its event/registration entry points. Raw send_payload is
+only transport and performs no policy check. The
+[desktop protocol adapter](scripts/continuation_desktop.py) requires an explicit
+client. None discovers a desktop pipe, chooses private policy, opens a listener
+or automatically falls back to another send route. Read
+[dispatch limitations](dispatch.md) before any commissioned integration.
 
 Read [integration limits](continuation.md) before use and
 [conditional dependencies](dependencies.md) for the original external pin.
@@ -35,6 +45,6 @@ private/unchanged until an explicitly authorised, verified caller switch.
 
 Offline tests exercise actual SQLite and fake in-memory transport, not real
 messages, provider events, operational exactly-once effects or headless admission.
-Other harness-gauntlet trace/model/provider/dispatcher source remains under review.
+Other harness-gauntlet trace/model/provider/deployment source remains under review.
 
 Assisted-by: Briar

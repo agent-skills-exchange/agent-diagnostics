@@ -3,7 +3,10 @@
   "features": [
     "guidance",
     "continuation-store",
-    "managed-unix-transport"
+    "managed-unix-transport",
+    "dispatch-worker",
+    "explicit-client",
+    "desktop-protocol"
   ],
   "platforms": [
     {
@@ -38,7 +41,10 @@
         "any"
       ],
       "applies_to": [
-        "managed-unix-transport"
+        "managed-unix-transport",
+        "dispatch-worker",
+        "explicit-client",
+        "desktop-protocol"
       ],
       "support": {
         "status": "declared",
@@ -58,7 +64,10 @@
       "required": true,
       "applies_to": [
         "continuation-store",
-        "managed-unix-transport"
+        "managed-unix-transport",
+        "dispatch-worker",
+        "explicit-client",
+        "desktop-protocol"
       ],
       "platforms": [
         "python-host",
