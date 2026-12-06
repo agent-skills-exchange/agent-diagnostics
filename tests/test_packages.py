@@ -6,7 +6,7 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED = ["log-analysis","token-budget","skillspector"]
+EXPECTED = ["log-analysis","token-budget","skillspector","harness-gauntlet"]
 LINK = re.compile(r"\[[^\]]*\]\(([^\s)]+)\)")
 
 

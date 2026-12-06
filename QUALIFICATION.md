@@ -1,5 +1,32 @@
 # Offline CI envelope source qualification
 
+## Explicit-policy continuation store and transport
+
+New optional harness-gauntlet source extracts the actual SQLite registry and
+managed Unix-session/controller classes. Registry construction requires callable
+registration-validator, event-validator and prompt-builder arguments before any
+database creation. No private provider/lane/resource policy, socket default,
+dispatcher, CLI installer, admission service or fallback is supplied. Synthetic
+test-only validators preserve original checks without publishing real bindings.
+
+All18 original registry/controller/session regressions retained, five new callback/
+denial/concurrent-claim tests;86 collection tests pass. Changed manifest validates.
+Complete six-file managed inspection passes clean, no findings or coverage caveats;
+custody verified and runtime stopped/removed. Original websockets13.1 dependency
+declared, not fetched/provisioned/loaded by fake-connection tests. Three private
+donors unchanged; existing scanner/log-analysis/token-budget source unchanged.
+
+These are source components, not runtime authority or protected admission. A host
+must enforce actual callback semantics, original expiry/prompt/evidence bounds,
+identity/resource matching and live action verification. Database claims and
+reported app state do not grant rights or guarantee remote exactly-once effects,
+atomic status-to-start, current grant freshness or cancellation. No real app/socket,
+network, model, provider, credentials, messages or installed controls exercised.
+Full integration/resource/privacy/recovery limits in harness-gauntlet guidance.
+Inherited unchanged scanner-lock schema metadata failure remains open, not passed
+or waived. Local source self-review is not Preloop/independent approval. Remaining
+dispatcher/client/desktop bridge/replay/model/trace/corpus work is not closed here.
+
 ## Optional advisory artifact interfaces
 
 This revision retains the real CLI advisory/artifact and one-shot deferred helpers,
