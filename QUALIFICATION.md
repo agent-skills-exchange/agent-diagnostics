@@ -1,5 +1,14 @@
 # Offline CI envelope source qualification
 
+## HTTP JSON finite-number correction
+
+Reject finite-notation numeric overflow such as1e9999, in addition to literal
+NaN/Infinity. Python JSON parse_constant does not see overflowing exponent tokens;
+an explicit finite parse_float check now rejects them. Existing malformed-response
+test covers both signs;173 tests still pass, no skips. Fresh complete managed
+inspection and protected CI/recovery are required for this corrected source.
+No live provider/service or held MCP dependency claim changes.
+
 ## Explicit HTTP sensor transport source extension
 
 Original JSON POST mechanism retained with explicit verifier/response byte bound,
