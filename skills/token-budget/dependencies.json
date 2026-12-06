@@ -3,7 +3,8 @@
   "features": [
     "guidance",
     "continuation-usage",
-    "tool-io"
+    "tool-io",
+    "large-chat"
   ],
   "platforms": [
     {
@@ -50,7 +51,7 @@
       "distribution": "any",
       "version": {"scheme": "none", "constraint": ""},
       "architectures": ["any"],
-      "applies_to": ["tool-io"],
+      "applies_to": ["tool-io", "large-chat"],
       "support": {"status": "declared", "evidence": []}
     }
   ],
@@ -66,7 +67,8 @@
       "required": true,
       "applies_to": [
         "continuation-usage",
-        "tool-io"
+        "tool-io",
+        "large-chat"
       ],
       "platforms": [
         "python-host",

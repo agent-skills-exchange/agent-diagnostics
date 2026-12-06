@@ -1,5 +1,31 @@
 # Offline CI envelope source qualification
 
+## Optional large-chat diagnostic/cache source
+
+Original1139-line checker/524-line tests fully reviewed.26 diagnostic/cache
+functions moved to an optional explicit-layout/policy class. Native credential/
+database/HTTP/sender/CLI/personal messaging remain private, including their five
+tests;18 applicable original regressions retained,18 boundary tests added,246
+integrated tests pass without skips. Import/construction executes no adapter or
+state write; cache fetching is offline by default. No live host/API call tested.
+
+Explicit page bounds do not silently certify a capped refresh: retain old cache
+and timestamp with visible status. Missing usage IDs and partial transcript reads
+remain visible; repeated IDs in an aggregate are not double-added. Legacy numeric,
+prefix matching, overlapping rows, millisecond watermark, trusted-local-file and
+single-writer metadata limitations remain documented, not claimed as billing,
+identity, containment, runtime permission or complete collection proof.
+
+All8 token-budget package files fully inspected on an isolated copy; no partial/
+uninspected work or suppressions. Managed gate accepted needs-review with one
+MEDIUM undeclared file_read/file_write scope finding; actual local metadata and
+selected transcript/cache operations documented. No preapproved tools, baseline
+or suppression added. Custody and stopped/removed runtime verified. Changed
+manifest passes; whole-collection validation still fails on unchanged scanner
+manifest.lockfiles[3] missing format/applies_to. No whole-collection pass or active
+adoption. Required CI, signing/protected merge and fresh remote recovery remain
+the source delivery boundary; no installed control, provider, release or cleanup.
+
 ## Optional tool-I/O checker source
 
 Original command/read heuristics, heredoc/input classification, pre/post handlers,
