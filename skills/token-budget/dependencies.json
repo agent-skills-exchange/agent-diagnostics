@@ -1,7 +1,8 @@
 {
   "schema_version": 1,
   "features": [
-    "guidance"
+    "guidance",
+    "continuation-usage"
   ],
   "platforms": [
     {
@@ -22,10 +23,51 @@
         "status": "declared",
         "evidence": []
       }
+    },
+    {
+      "id": "python-host",
+      "os": "any",
+      "distribution": "any",
+      "version": {
+        "scheme": "none",
+        "constraint": ""
+      },
+      "architectures": [
+        "any"
+      ],
+      "applies_to": [
+        "continuation-usage"
+      ],
+      "support": {
+        "status": "declared",
+        "evidence": []
+      }
     }
   ],
   "hosts": [],
-  "software": [],
+  "software": [
+    {
+      "id": "python",
+      "kind": "runtime",
+      "version": {
+        "scheme": "pep440",
+        "constraint": ">=3.11"
+      },
+      "required": true,
+      "applies_to": [
+        "continuation-usage"
+      ],
+      "platforms": [
+        "python-host"
+      ],
+      "installation": {
+        "method": "preinstalled",
+        "package": "python3",
+        "source": "https://www.python.org/",
+        "instructions": "references/continuation-usage.md"
+      }
+    }
+  ],
   "skills": [],
   "network": [],
   "credentials": [],

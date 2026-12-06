@@ -1,5 +1,27 @@
 # Offline CI envelope source qualification
 
+## Explicit-input continuation counter reader
+
+This revision adds the existing usage reader to token-budget with explicit local
+input selection and expected thread identity. Four original synthetic regressions
+retained; private event/thread/turn literals replaced. Eight new tests cover
+event-prefix collisions, generic event syntax, malformed JSON record shapes,
+non-integer/impossible cache counters, timezone/identity failures and explicit CLI
+selection. The collection passes48 offline tests; no real chat/telemetry accessed.
+
+The public parser accepts generic GitHub event syntax, not the private donor's
+one-repository binding. This is observational data parsing, not admission or
+authorization. Private provider/account allowlists and installed services remain
+unchanged. No ambient-home selection, model/provider/billing call, monitor,
+spending ledger or automatic accounting is introduced.
+
+Complete four-file token-budget inspection passed with zero findings and no
+coverage caveats. Changed manifest validates against the pinned real checker.
+The scanner package is unchanged; the existing whole-collection historical-lock
+metadata failure described below remains outstanding, not passed or waived.
+No installed caller/profile/control changes, release or runtime qualification.
+Local source self-review under scoped approval is not Preloop/independent review.
+
 This slice adds the original offline reducer to log-analysis, preserves all eight
 independent donor regressions and adds five boundary tests. Six corpus/provider
 integration tests and their dependencies remain pending, not discarded or passed.
