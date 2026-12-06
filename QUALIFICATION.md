@@ -1,5 +1,18 @@
 # Offline CI envelope source qualification
 
+## PR9 CI correction — acceptance still pending
+
+Initial required Ubuntu24.04 CI failed two real sandbox tests at loopback
+namespace setup (Failed RTM_NEWADDR: Operation not permitted), not a test skip or
+an accepted platform. Preserve that failure. Select supported Ubuntu22.04 with
+pinned Python3.12; keep pytest8.3.5/Bubblewrap and actual isolation tests. No
+sysctl/AppArmor/privilege/namespace relaxation. Bind a distinct virtualenv base
+Python runtime read-only; add its command-shape regression.137 local tests pass
+with no skips and complete16-file fresh scan accepted needs-review with the same
+three MEDIUM and one LOW findings, no suppression. Source runtime remains locally
+Python3.14/pytest9.0.2. New real pinned-runtime CI and fresh recovery are required
+before delivery acceptance; local tests alone do not repair failed CI.
+
 ## Explicit submission/sandbox/adapter source extension
 
 Actual capability_live.py submission, sandbox, request and one-task orchestration

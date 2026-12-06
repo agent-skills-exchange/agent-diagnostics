@@ -69,6 +69,7 @@ def sandboxed_pytest(work: Path, timeout_s: float = 60.0) -> tuple[bool, str]:
     if not bwrap:
         return False, "bubblewrap unavailable; untrusted grading fails closed"
     prefix = Path(sys.prefix).resolve()
+    base_prefix = Path(sys.base_prefix).resolve()
     pytest_spec = importlib.util.find_spec("pytest")
     if pytest_spec is None or pytest_spec.origin is None:
         return False, "pytest unavailable; untrusted grading fails closed"
@@ -91,6 +92,8 @@ def sandboxed_pytest(work: Path, timeout_s: float = 60.0) -> tuple[bool, str]:
         "--ro-bind",
         str(prefix),
         str(prefix),
+        # Virtualenv interpreters can resolve to a base runtime outside their prefix.
+        *(["--ro-bind", str(base_prefix), str(base_prefix)] if base_prefix != prefix else []),
         "--ro-bind",
         str(pytest_site),
         str(pytest_site),

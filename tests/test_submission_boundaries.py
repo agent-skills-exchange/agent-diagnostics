@@ -42,6 +42,16 @@ class SubmissionBoundaries(unittest.TestCase):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 adapter.openai_base(value)
 
+    def test_virtualenv_base_runtime_is_bound_read_only(self):
+        result = mock.Mock(returncode=0, stdout='passed', stderr='')
+        with mock.patch.object(LIVE.shutil, 'which', return_value='/synthetic/bwrap'), \
+             mock.patch.object(LIVE.sys, 'base_prefix', '/synthetic/base-python'), \
+             mock.patch.object(LIVE.subprocess, 'run', return_value=result) as run:
+            self.assertTrue(LIVE.sandboxed_pytest(Path('/synthetic/work'))[0])
+        command = run.call_args.args[0]
+        index = command.index('/synthetic/base-python')
+        self.assertEqual(command[index-1:index+2], ['--ro-bind', '/synthetic/base-python', '/synthetic/base-python'])
+
     def test_explicit_transport_receives_original_request_shape(self):
         opener = mock.Mock(return_value=io.BytesIO(b'{"choices":[]}'))
         response = adapter.chat_completion(base_url='https://example.invalid', model='synthetic-model',

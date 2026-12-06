@@ -58,3 +58,11 @@ kernel/platform qualification remain separate where untested. Supplied fixtures
 are three reviewed synthetic first-party files, not official benchmark content.
 Tests must preserve actual sandbox assertions and fail if available containment
 cannot enforce them; no host-control weakening or skip added to make them pass.
+
+Initial Ubuntu24.04 hosted CI failed both real sandbox tests at loopback namespace
+setup (Failed RTM_NEWADDR: Operation not permitted). That environment is not
+qualified; no sysctl/AppArmor/privilege/isolation setting was relaxed. Candidate
+CI selects supported Ubuntu22.04 with pinned Python3.12 instead, preserving actual
+isolation assertions. This selection still needs a successful real CI run. A
+virtualenv's distinct base Python prefix is mounted read-only alongside its venv
+so packaged interpreters/stdlib can execute; no additional writable mount is added.
