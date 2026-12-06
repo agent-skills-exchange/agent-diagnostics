@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "features": [
+    "guidance",
+    "continuation-store",
+    "managed-unix-transport"
+  ],
+  "platforms": [
+    {
+      "id": "python-host",
+      "os": "any",
+      "distribution": "any",
+      "version": {
+        "scheme": "none",
+        "constraint": ""
+      },
+      "architectures": [
+        "any"
+      ],
+      "applies_to": [
+        "guidance",
+        "continuation-store"
+      ],
+      "support": {
+        "status": "declared",
+        "evidence": []
+      }
+    },
+    {
+      "id": "linux-transport",
+      "os": "linux",
+      "distribution": "any",
+      "version": {
+        "scheme": "none",
+        "constraint": ""
+      },
+      "architectures": [
+        "any"
+      ],
+      "applies_to": [
+        "managed-unix-transport"
+      ],
+      "support": {
+        "status": "declared",
+        "evidence": []
+      }
+    }
+  ],
+  "hosts": [],
+  "software": [
+    {
+      "id": "python",
+      "kind": "runtime",
+      "version": {
+        "scheme": "pep440",
+        "constraint": ">=3.11"
+      },
+      "required": true,
+      "applies_to": [
+        "continuation-store",
+        "managed-unix-transport"
+      ],
+      "platforms": [
+        "python-host",
+        "linux-transport"
+      ],
+      "installation": {
+        "method": "preinstalled",
+        "package": "python3 with sqlite3",
+        "source": "https://www.python.org/",
+        "instructions": "dependencies.md"
+      }
+    },
+    {
+      "id": "websockets",
+      "kind": "library",
+      "version": {
+        "scheme": "exact",
+        "constraint": "13.1"
+      },
+      "required": true,
+      "applies_to": [
+        "managed-unix-transport"
+      ],
+      "platforms": [
+        "linux-transport"
+      ],
+      "installation": {
+        "method": "preinstalled",
+        "package": "websockets",
+        "source": "https://websockets.readthedocs.io/",
+        "instructions": "dependencies.md"
+      }
+    }
+  ],
+  "skills": [],
+  "network": [],
+  "credentials": [],
+  "lockfiles": []
+}

@@ -1,7 +1,9 @@
 # Agent diagnostics
 
-Three optional, independently loadable skills: log-analysis, token-budget and
-skillspector. Nothing here belongs in an always-loaded core by default.
+Four optional, independently loadable skills: log-analysis, token-budget,
+skillspector and harness-gauntlet. Nothing here belongs in an always-loaded core
+by default. Harness-gauntlet supplies explicit-policy continuation state and
+explicit-socket transport source, not a deployed service or authority verifier.
 
 Use a skill directory as the installation unit. Guidance requires no service,
 account or network access. The optional scanner integration has its own upstream

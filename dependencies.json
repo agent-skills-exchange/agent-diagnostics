@@ -10,6 +10,9 @@
     },
     "skillspector": {
       "manifest": "skills/skillspector/dependencies.json"
+    },
+    "harness-gauntlet": {
+      "manifest": "skills/harness-gauntlet/dependencies.json"
     }
   },
   "development": {
