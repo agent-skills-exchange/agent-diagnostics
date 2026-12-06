@@ -308,4 +308,28 @@ misassociate nearby detail. Callers must bound trusted acquisition, inspect ever
 outgoing field and bind actual source/run/artifact identity before disclosure or
 repair. No network or provider dependency is needed for this offline package.
 
+## Optional offline trace assertions
+
+The separate offline trace profile retains twelve assertion kinds and nineteen
+synthetic scenarios. Fifteen original tests and fourteen prepared boundary tests
+are retained; two additional tests reject named nonfinite JSON values and exponent
+overflow, including isolated CLI rejection without an acceptance result. Two stale
+integration assertions now check the current native-adapter boundary and restrict
+the no-live-code check to the trace runner/checker, not unrelated optional modules.
+All 277 repository tests and the changed manifest pass.
+
+Managed static inspection covered all 28 components completely, with no
+suppression: five MEDIUM findings and one LOW remain visible and locally reviewed.
+Two MEDIUM findings concern fixed bundled sibling-module loading in the trace
+runner. Three MEDIUM findings concern existing declared capability scope, pytest
+discovery and the existing explicit command adapter; the LOW concerns existing
+callback attribute lookup. No new tool permissions or live execution are enabled.
+This is local self-review, not independent or Preloop approval.
+
+The unchanged skillspector fourth-lock manifest defect still prevents a passing
+whole-collection schema result. Its separate HIGH/incomplete-inspection hold is
+not waived or transferred to this source-only profile. Supplied traces are
+assertions, not proof of actual authority, runtime security or captured actions.
+No installed caller, live probe, service, provider or private baseline changed.
+
 Assisted-by: Briar
