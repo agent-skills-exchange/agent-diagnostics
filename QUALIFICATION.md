@@ -1,5 +1,37 @@
 # Offline CI envelope source qualification
 
+## Optional advisory artifact interfaces
+
+This revision retains the real CLI advisory/artifact and one-shot deferred helpers,
+six original mocked/offline regressions and nine additional boundary tests.63
+collection tests pass and the changed log-analysis manifest validates. No actual
+provider, model, credential, service, webhook or CI event was called. The live
+integration remains conditional/unqualified, with its host/credential/CLI declared
+and actual version/schema/endpoint/egress/authority left to the approved caller.
+
+Corrections preserve artifact/report contracts: dynamic Markdown/HTML/control/bidi
+text is rendered inert while complete JSON stays intact; invalid numeric metadata
+does not crash display; timeouts must be positive integers; log/artifact acquisition
+applies the existing size bound before loading. Two initial HIGH findings identified
+whole-environment copying. Exported CLIs now default to an empty child environment,
+with explicit named variable selection; API None also means empty. Tests prove
+unrelated secrets/startup variables are absent while explicitly selected synthetic
+authentication survives. Private installed CLIs/credential routes are unchanged.
+
+Corrected-source ten-file scan completed/accepted needs-review. Two MEDIUM findings
+remain disclosed: undeclared tool scope, and actual subprocess execution. The CLI
+uses fixed argv/no shell with envelope data in a JSON file, not a model command.
+Executable/environment/credential/resource permission and remote containment remain
+host duties. No preapproved tools, suppressions, gate changes or failed-scan waiver.
+The original rejected scan is retained; the repeat followed genuine source changes.
+
+Inherited scanner-lock schema metadata failure remains separate/unchanged, not
+passed or waived. Self-review is not Preloop/independent approval. Source tests and
+false report flags do not prove actual read-only service behavior, live cancellation,
+exactly-once effects, safe credential custody or operational support. Full caller,
+privacy, filesystem, output-capture, timeout and deferred-state limits are documented
+in references/ci-advisory.md. No installed control or caller changed.
+
 ## Explicit-input continuation counter reader
 
 This revision adds the existing usage reader to token-budget with explicit local
