@@ -37,6 +37,12 @@ client. None discovers a desktop pipe, chooses private policy, opens a listener
 or automatically falls back to another send route. Read
 [dispatch limitations](dispatch.md) before any commissioned integration.
 
+The [one-shot replay loop](scripts/continuation_replay.py) requires explicit
+send, input-reader, receipt-matcher and receipt-writer callbacks. It chooses no
+endpoint or receipt location and starts no SSH process or watcher. Read
+[replay limits](replay.md); supplied policy/storage functions are not verified
+authority merely because they are callable.
+
 Read [integration limits](continuation.md) before use and
 [conditional dependencies](dependencies.md) for the original external pin.
 The synthetic policy under repository tests is a fixture, not an installed

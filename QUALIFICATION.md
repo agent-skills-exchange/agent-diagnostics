@@ -1,5 +1,30 @@
 # Offline CI envelope source qualification
 
+## Explicit one-shot replay extension
+
+Actual original replay iteration and atomic receipt primitive extracted with
+mandatory sender/input/receipt callbacks, no SSH hold/CLI/default endpoint or
+existence-only receipt policy. Enforce original1000 candidate limit during path
+collection, before input reads/sends. One original replay assertion suite and
+11 new boundaries;115 total offline tests pass. No real network, SSH, app,
+provider, process-control operation or external message exercised.
+
+Complete12-file scan accepted needs-review: one MEDIUM undeclared file-write
+tool scope and the existing LOW fixed-literal callback getattr. atomic_receipt
+really writes its explicit path; this capability and filesystem custody are
+documented. No model invocation, automatic write, new tool permission or grant
+is introduced. Caller policy and exact write/recipient approval remain required.
+Callback names remain literal tuples, not input-selected attributes; supplied
+objects must be trusted. No findings suppressed, custody/stopped/runtime removal
+verified. Changed manifest validates; unchanged scanner-lock schema failure
+remains open, not waived. Required CI/merge and fresh recovery remain gates.
+
+This is source-only qualification, not operational receipt freshness, protected
+replay state, durable fsync storage, remote exactly-once, lifetime cancellation
+or deployment acceptance. See replay.md. Existing SQLite ResourceWarnings
+remain disclosed; no installed service, policy/caller/control, release/catalogue
+or cleanup change. Other published skill and continuation scripts unchanged.
+
 ## Explicit dispatch/client/desktop protocol extension
 
 Actual donor worker, explicit endpoint send functions and desktop tool adapter
