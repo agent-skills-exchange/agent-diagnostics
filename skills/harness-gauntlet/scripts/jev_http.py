@@ -31,7 +31,14 @@ def strict_object(data):
     def nonfinite(value):
         raise ValueError('nonfinite JSON value')
 
-    value = json.loads(data.decode('utf-8'), object_pairs_hook=unique, parse_constant=nonfinite)
+    def finite_float(value):
+        number = float(value)
+        if not math.isfinite(number):
+            raise ValueError('nonfinite JSON number')
+        return number
+
+    value = json.loads(data.decode('utf-8'), object_pairs_hook=unique,
+                       parse_constant=nonfinite, parse_float=finite_float)
     if not isinstance(value, dict):
         raise ValueError('provider response must be an object')
     return value

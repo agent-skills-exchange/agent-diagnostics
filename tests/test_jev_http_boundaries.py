@@ -72,7 +72,8 @@ class HTTPBoundaryTests(unittest.TestCase):
             builder.assert_not_called()
 
     def test_malformed_provider_data_redacted(self):
-        for raw in (b'[]', b'not-json-secret', b'{"x":1,"x":2}', b'{"x":NaN}', b'\xff'):
+        for raw in (b'[]', b'not-json-secret', b'{"x":1,"x":2}', b'{"x":NaN}',
+                    b'{"x":1e9999}', b'{"x":-1e9999}', b'\xff'):
             with self.subTest(raw=raw), self.assertRaisesRegex(sensor.JevError, '^provider timed out or returned invalid JSON$'):
                 self.call(raw)
 
