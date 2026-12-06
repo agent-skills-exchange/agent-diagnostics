@@ -23,6 +23,10 @@ Private transcripts and counters belong to the host. The optional
 [continuation counter reader](references/continuation-usage.md) reads only an
 explicitly selected local rollout or caller-supplied session root/thread. No
 ambient-home search, database reader, telemetry collector or billing client.
+The optional [tool-I/O checker](references/tool-io.md) classifies supplied events
+and records local size metadata only when explicitly called with private storage
+and host-selected thresholds. It does not collect events or install hooks itself.
+Its legacy regexes are advisory, not authority or proof of bounded acquisition.
 Missing data is unknown; do not estimate billing from file size.
 
 Separate source bytes, injected context, repeated model work, cached input and
