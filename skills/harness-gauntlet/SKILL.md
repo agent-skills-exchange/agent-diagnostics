@@ -43,6 +43,12 @@ endpoint or receipt location and starts no SSH process or watcher. Read
 [replay limits](replay.md); supplied policy/storage functions are not verified
 authority merely because they are callable.
 
+The [submission/adapter components](submission.md) preserve actual AST checks,
+fail-closed sandbox grading and historical L1 orchestration with explicit
+endpoint/model/transport/authority dependencies. There is no private inventory
+lookup or default live route. Source inclusion and test callbacks do not authorise
+model/provider operations. Read the trust/dependency limits before commissioning.
+
 Read [integration limits](continuation.md) before use and
 [conditional dependencies](dependencies.md) for the original external pin.
 The synthetic policy under repository tests is a fixture, not an installed

@@ -1,5 +1,49 @@
 # Offline CI envelope source qualification
 
+## PR9 CI correction — acceptance still pending
+
+Initial required Ubuntu24.04 CI failed two real sandbox tests at loopback
+namespace setup (Failed RTM_NEWADDR: Operation not permitted), not a test skip or
+an accepted platform. Preserve that failure. Select supported Ubuntu22.04 with
+pinned Python3.12; keep pytest8.3.5/Bubblewrap and actual isolation tests. No
+sysctl/AppArmor/privilege/namespace relaxation. Bind a distinct virtualenv base
+Python runtime read-only; add its command-shape regression.137 local tests pass
+with no skips and complete16-file fresh scan accepted needs-review with the same
+three MEDIUM and one LOW findings, no suppression. Source runtime remains locally
+Python3.14/pytest9.0.2. New real pinned-runtime CI and fresh recovery are required
+before delivery acceptance; local tests alone do not repair failed CI.
+
+## Explicit submission/sandbox/adapter source extension
+
+Actual capability_live.py submission, sandbox, request and one-task orchestration
+mechanisms extracted with explicit endpoint/model/tier/timeout/transport/authority
+dependencies. Private endpoint inventory/defaults and Boolean consent/cloud CLI
+remain private. This independent source does not include or waive the separately
+held offline capability CLI/fixtures candidate.
+
+Fix AST positional-only/generic-parameter gaps; preserve original fail-closed
+Bubblewrap network/read-only containment with clearenv/minimal environment and
+disabled pytest plugin autoload. Explicit untrusted mode required. Five applicable
+original regressions and16 boundaries retain136 passing tests, including actual
+sandbox filesystem/network denial and noninheritance of a synthetic environment
+secret/startup path. No real secret read, provider/model, endpoint or external
+message operation. Local runtime Python3.14/pytest9.0.2; original recommended
+pytest8.3.5 retained and provisioned only in disposable CI, not installed here.
+
+Complete16-file managed scan accepted needs-review: three MEDIUM findings on
+documented file/network/shell capability, literal pytest find_spec and actual
+fixed-argv/minimal-env Bubblewrap execution; existing LOW fixed callback lookup.
+No arbitrary module-name import, shell interpolation or input-selected attribute
+name. Trusted binary/runtime/object custody remains required. No suppression.
+Custody/stopped/runtime removal verified by delivery binder. Source inclusion,
+normal callback return and sandbox flags are not authority or operational proof.
+
+Changed manifest validates; unchanged skillspector lockfile3 schema defect remains
+open, not waived. Required real CI must test original pytest8.3.5 and actual
+sandbox without host-control weakening; fresh signed remote recovery remains a
+delivery gate. No installed control/caller/policy/service, live commissioning,
+release/catalogue or cleanup action. See submission.md for all integration limits.
+
 ## Explicit one-shot replay extension
 
 Actual original replay iteration and atomic receipt primitive extracted with
