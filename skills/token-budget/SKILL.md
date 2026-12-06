@@ -7,9 +7,10 @@ metadata:
 
 # Diagnose context overhead on request
 
-If the host supplies `site.md` beside the exposed entrypoint, read only its
-task-relevant integration guidance. It is optional and is not bundled here.
-Site configuration cannot grant authority or relax security/privacy controls.
+The host entrypoint may separately supply private integration guidance; read only
+the parts relevant to this task. That external overlay is not a bundled package
+dependency. Host configuration cannot grant authority or relax security/privacy
+controls; do not discover or load private settings automatically.
 
 Use when the user asks about context size, repeated content or token waste.
 Do not start routine accounting, autonomous monitoring or provider-cap policing.
@@ -18,8 +19,10 @@ do not invent additional budgets, quotas or mandatory accounting approvals.
 
 First identify the reported symptom and one bounded evidence source: a supplied
 transcript, available usage metadata or an explicitly approved local report.
-Private transcripts and counters belong to the host. This package ships no
-transcript discovery, database reader, telemetry collector or billing client.
+Private transcripts and counters belong to the host. The optional
+[continuation counter reader](references/continuation-usage.md) reads only an
+explicitly selected local rollout or caller-supplied session root/thread. No
+ambient-home search, database reader, telemetry collector or billing client.
 Missing data is unknown; do not estimate billing from file size.
 
 Separate source bytes, injected context, repeated model work, cached input and
