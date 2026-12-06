@@ -8,6 +8,9 @@ metadata:
 
 # Optional continuation components
 
+The [explicit sensor HTTP transport](sensor-http.md) is optional and separate
+from continuation routing; no provider request is made by loading this skill.
+
 Use only for an explicitly commissioned integration. Loading source starts no
 service, opens no socket, registers no wait and sends no message. The human
 principal's actual authority, subject admission and current action scope remain

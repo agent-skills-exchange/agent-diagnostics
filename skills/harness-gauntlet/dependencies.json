@@ -11,7 +11,8 @@
     "submission-checks",
     "explicit-model-adapter",
     "l1-orchestration",
-    "observe-only-sensor"
+    "observe-only-sensor",
+    "explicit-sensor-http"
   ],
   "platforms": [
     {
@@ -29,7 +30,8 @@
         "guidance",
         "continuation-store",
         "one-shot-replay",
-        "observe-only-sensor"
+        "observe-only-sensor",
+        "explicit-sensor-http"
       ],
       "support": {
         "status": "declared",
@@ -79,7 +81,8 @@
         "explicit-client",
         "desktop-protocol",
         "one-shot-replay",
-        "observe-only-sensor"
+        "observe-only-sensor",
+        "explicit-sensor-http"
       ],
       "platforms": [
         "python-host",

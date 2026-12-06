@@ -1,5 +1,26 @@
 # Offline CI envelope source qualification
 
+## Explicit HTTP sensor transport source extension
+
+Original JSON POST mechanism retained with explicit verifier/response byte bound,
+HTTPS certificate verification and no redirects/environment proxies/default
+provider/credential lookup/retries. Request hashes bind endpoint/method/body/headers,
+timeout and response bound. Callback existence is not proof of actual authority.
+Caller must enforce whole-operation deadlines; urllib timeout is per operation.
+No live provider/TLS/model/benchmark qualification was performed.
+
+173 local tests pass without skips (166 inherited and7 fake-opener transport
+boundaries). Reuse unchanged complete22-file managed harness-gauntlet inspection:
+three inherited MEDIUM and one LOW findings, all triaged; no suppressions. Changed
+manifest passes; unchanged scanner collection-schema defect remains unwaived.
+Actual protected CI and fresh-checkout recovery remain required before delivery.
+
+Separately prepared MCP integration is NOT included or accepted: its SDK dependency
+lookup failed, leaving13/14 files fully inspected and one partial. Preserve that
+candidate and exact requirement/protocol test privately pending complete inspection
+and real pinned-SDK protocol execution. No dependency omitted from that candidate
+to pass a gate. This independently inspected stdlib HTTP feature needs no MCP SDK.
+
 ## Explicit observe-only sensor source extension
 
 Preserves historical question packs, sensor decoding/advisory interpretation,
