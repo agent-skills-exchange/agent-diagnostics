@@ -1,5 +1,31 @@
 # Offline CI envelope source qualification
 
+## Optional tool-I/O checker source
+
+Original command/read heuristics, heredoc/input classification, pre/post handlers,
+local aggregation and explicit summary retain all23 original regressions plus14
+boundary tests;210 integrated tests pass without skips. State and ten byte
+thresholds are explicit per instance, not product defaults. No ambient home,
+stdin ingestion, CLI registration, hook install, notification, provider or shell
+execution is imported. UTF8 output counts and explicit epoch-zero handling fix
+two inherited reporting errors. Generation thresholds are compatibility fields,
+not generation enforcement.
+
+Managed static inspection covers all6 token-budget files completely, with none
+partial/uninspected and no suppressions. Accepted with needs-review: one MEDIUM
+undeclared-runtime-scope finding for file_read/file_write. Self-review identifies
+selected read/stat and explicit owner-private metadata storage; no preapproved
+tools or permission claims added. Native authorization stays independent. Reported
+SKILL line unverified. Custody and stopped/removed runtime verified.
+
+Changed token-budget manifest passes the pinned real validator. Whole collection
+still fails at unchanged skillspector lockfiles[3], missing required format and
+applies_to metadata; this slice neither repairs nor waives that defect. No whole
+collection pass or real host adoption claimed. Regexes remain heuristics, not
+security enforcement or proof of bounded output. Metering is best-effort/single-
+writer, not signed/crash-consistent custody; byte sizes are not provider charges.
+Original private wrappers, thresholds and installed controls remain unchanged.
+
 ## HTTP JSON finite-number correction
 
 Reject finite-notation numeric overflow such as1e9999, in addition to literal

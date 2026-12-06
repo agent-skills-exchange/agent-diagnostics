@@ -2,7 +2,8 @@
   "schema_version": 1,
   "features": [
     "guidance",
-    "continuation-usage"
+    "continuation-usage",
+    "tool-io"
   ],
   "platforms": [
     {
@@ -42,6 +43,15 @@
         "status": "declared",
         "evidence": []
       }
+    },
+    {
+      "id": "linux-local",
+      "os": "linux",
+      "distribution": "any",
+      "version": {"scheme": "none", "constraint": ""},
+      "architectures": ["any"],
+      "applies_to": ["tool-io"],
+      "support": {"status": "declared", "evidence": []}
     }
   ],
   "hosts": [],
@@ -55,10 +65,12 @@
       },
       "required": true,
       "applies_to": [
-        "continuation-usage"
+        "continuation-usage",
+        "tool-io"
       ],
       "platforms": [
-        "python-host"
+        "python-host",
+        "linux-local"
       ],
       "installation": {
         "method": "preinstalled",
