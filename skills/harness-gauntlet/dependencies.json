@@ -10,7 +10,8 @@
     "one-shot-replay",
     "submission-checks",
     "explicit-model-adapter",
-    "l1-orchestration"
+    "l1-orchestration",
+    "observe-only-sensor"
   ],
   "platforms": [
     {
@@ -27,7 +28,8 @@
       "applies_to": [
         "guidance",
         "continuation-store",
-        "one-shot-replay"
+        "one-shot-replay",
+        "observe-only-sensor"
       ],
       "support": {
         "status": "declared",
@@ -76,7 +78,8 @@
         "dispatch-worker",
         "explicit-client",
         "desktop-protocol",
-        "one-shot-replay"
+        "one-shot-replay",
+        "observe-only-sensor"
       ],
       "platforms": [
         "python-host",
