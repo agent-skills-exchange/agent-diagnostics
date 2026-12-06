@@ -6,7 +6,8 @@
     "managed-unix-transport",
     "dispatch-worker",
     "explicit-client",
-    "desktop-protocol"
+    "desktop-protocol",
+    "one-shot-replay"
   ],
   "platforms": [
     {
@@ -22,7 +23,8 @@
       ],
       "applies_to": [
         "guidance",
-        "continuation-store"
+        "continuation-store",
+        "one-shot-replay"
       ],
       "support": {
         "status": "declared",
@@ -67,7 +69,8 @@
         "managed-unix-transport",
         "dispatch-worker",
         "explicit-client",
-        "desktop-protocol"
+        "desktop-protocol",
+        "one-shot-replay"
       ],
       "platforms": [
         "python-host",
