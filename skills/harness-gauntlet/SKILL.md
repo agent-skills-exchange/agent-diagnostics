@@ -8,6 +8,11 @@ metadata:
 
 # Optional continuation components
 
+The optional [offline trace evaluator](reference.md) retains12 declarative
+assertion kinds and19 synthetic examples, with explicit corpus, threshold and
+baseline files. It executes no probes or services. A passing supplied trace is
+not proof of real approval, authentic actions, security enforcement or authority.
+
 The [explicit sensor HTTP transport](sensor-http.md) is optional and separate
 from continuation routing; no provider request is made by loading this skill.
 
@@ -65,6 +70,6 @@ private/unchanged until an explicitly authorised, verified caller switch.
 
 Offline tests exercise actual SQLite and fake in-memory transport, not real
 messages, provider events, operational exactly-once effects or headless admission.
-Other harness-gauntlet trace/model/provider/deployment source remains under review.
+Other harness-gauntlet model/provider/deployment source remains under review.
 
 Assisted-by: Briar

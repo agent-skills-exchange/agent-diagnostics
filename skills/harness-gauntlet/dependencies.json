@@ -12,7 +12,8 @@
     "explicit-model-adapter",
     "l1-orchestration",
     "observe-only-sensor",
-    "explicit-sensor-http"
+    "explicit-sensor-http",
+    "offline-traces"
   ],
   "platforms": [
     {
@@ -31,7 +32,8 @@
         "continuation-store",
         "one-shot-replay",
         "observe-only-sensor",
-        "explicit-sensor-http"
+        "explicit-sensor-http",
+        "offline-traces"
       ],
       "support": {
         "status": "declared",
@@ -82,7 +84,8 @@
         "desktop-protocol",
         "one-shot-replay",
         "observe-only-sensor",
-        "explicit-sensor-http"
+        "explicit-sensor-http",
+        "offline-traces"
       ],
       "platforms": [
         "python-host",
