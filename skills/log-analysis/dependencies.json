@@ -2,7 +2,10 @@
   "schema_version": 1,
   "features": [
     "guidance",
-    "ci-envelope"
+    "ci-envelope",
+    "advisory-artifacts",
+    "deferred-advisory",
+    "live-advisory-interface"
   ],
   "platforms": [
     {
@@ -36,7 +39,28 @@
         "any"
       ],
       "applies_to": [
-        "ci-envelope"
+        "ci-envelope",
+        "advisory-artifacts",
+        "live-advisory-interface"
+      ],
+      "support": {
+        "status": "declared",
+        "evidence": []
+      }
+    },
+    {
+      "id": "linux-advisory",
+      "os": "linux",
+      "distribution": "any",
+      "version": {
+        "scheme": "none",
+        "constraint": ""
+      },
+      "architectures": [
+        "any"
+      ],
+      "applies_to": [
+        "deferred-advisory"
       ],
       "support": {
         "status": "declared",
@@ -44,7 +68,23 @@
       }
     }
   ],
-  "hosts": [],
+  "hosts": [
+    {
+      "id": "approved-preloop-integration",
+      "version": {
+        "scheme": "none",
+        "constraint": ""
+      },
+      "required": true,
+      "applies_to": [
+        "live-advisory-interface"
+      ],
+      "support": {
+        "status": "declared",
+        "evidence": []
+      }
+    }
+  ],
   "software": [
     {
       "id": "python",
@@ -55,10 +95,14 @@
       },
       "required": true,
       "applies_to": [
-        "ci-envelope"
+        "ci-envelope",
+        "advisory-artifacts",
+        "deferred-advisory",
+        "live-advisory-interface"
       ],
       "platforms": [
-        "python-host"
+        "python-host",
+        "linux-advisory"
       ],
       "installation": {
         "method": "preinstalled",
@@ -66,10 +110,45 @@
         "source": "https://www.python.org/",
         "instructions": "references/ci-envelope.md"
       }
+    },
+    {
+      "id": "preloop",
+      "kind": "tool",
+      "version": {
+        "scheme": "none",
+        "constraint": ""
+      },
+      "required": true,
+      "applies_to": [
+        "live-advisory-interface"
+      ],
+      "platforms": [
+        "python-host",
+        "linux-advisory"
+      ],
+      "installation": {
+        "method": "preinstalled",
+        "package": "operator-approved Preloop CLI",
+        "source": "https://preloop.ai/",
+        "instructions": "references/ci-advisory.md"
+      }
     }
   ],
   "skills": [],
   "network": [],
-  "credentials": [],
+  "credentials": [
+    {
+      "id": "preloop-advisory-credential",
+      "purpose": "Separately enrolled host credential for the approved CLI advisory interface only; no value is bundled.",
+      "permissions": [
+        "Host-verified read-only jev_ci_triage interface; no CI writes, retries or authority issuance"
+      ],
+      "provisioning": "references/ci-advisory.md",
+      "required": true,
+      "applies_to": [
+        "live-advisory-interface"
+      ]
+    }
+  ],
   "lockfiles": []
 }

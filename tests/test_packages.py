@@ -20,7 +20,18 @@ class PackageTests(unittest.TestCase):
             manifest = json.loads((package / "dependencies.json").read_text())
             self.assertEqual(manifest["schema_version"], 1)
             self.assertIn("guidance", manifest["features"])
-            self.assertEqual(manifest["credentials"], [])
+            if name == 'log-analysis':
+                self.assertEqual(len(manifest['credentials']), 1)
+                credential = manifest['credentials'][0]
+                self.assertEqual(credential['id'], 'preloop-advisory-credential')
+                self.assertEqual(credential['applies_to'], ['live-advisory-interface'])
+                self.assertTrue(credential['required'])
+                self.assertEqual(credential['provisioning'], 'references/ci-advisory.md')
+                self.assertEqual(credential['permissions'],
+                    ['Host-verified read-only jev_ci_triage interface; no CI writes, retries or authority issuance'])
+                self.assertNotIn('value', credential)
+            else:
+                self.assertEqual(manifest["credentials"], [])
             entry = (package / "SKILL.md").read_text()
             self.assertTrue(entry.startswith("---\nname: " + name + "\ndescription: "))
             self.assertIn("agent-skills-exchange-dependencies: dependencies.json", entry)
