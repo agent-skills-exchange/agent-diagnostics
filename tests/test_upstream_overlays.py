@@ -10,6 +10,29 @@ ROOT=Path(__file__).resolve().parents[1]/'skills/skillspector'
 
 
 class OverlayTests(unittest.TestCase):
+    def test_historical_lock_declares_actual_overlay_feature_only(self):
+        manifest=json.loads((ROOT/'dependencies.json').read_text())
+        overlay=json.loads((ROOT/'upstream.overlays.json').read_text())
+        historical=[row for row in manifest['lockfiles']
+                    if row['path']==overlay['base_lock']]
+        self.assertEqual(len(historical),1)
+        self.assertEqual(historical[0]['format'],'reviewed-upstream-source')
+        self.assertEqual(historical[0]['applies_to'],['reviewed-source-changes'])
+        self.assertIs(overlay['automatic_application'],False)
+        runtime=json.loads((ROOT/'upstream.lock.json').read_text())
+        self.assertNotEqual(runtime['commit'],overlay['commit'])
+        self.assertEqual(runtime['commit'],'9af01233e8f77a83c230829787e243e56d5c24e7')
+
+    def test_all_lock_declarations_have_scope_format_and_exact_bytes(self):
+        manifest=json.loads((ROOT/'dependencies.json').read_text())
+        for row in manifest['lockfiles']:
+            with self.subTest(path=row['path']):
+                self.assertTrue(row['format'])
+                self.assertTrue(row['applies_to'])
+                self.assertLessEqual(set(row['applies_to']),set(manifest['features']))
+                self.assertEqual(hashlib.sha256((ROOT/row['path']).read_bytes()).hexdigest(),
+                                 row['sha256'])
+
     def test_exact_pinned_base_and_explicit_nonactivation(self):
         overlay=json.loads((ROOT/'upstream.overlays.json').read_text())
         lock=json.loads((ROOT/overlay['base_lock']).read_text())
