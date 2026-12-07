@@ -5,7 +5,8 @@
     "ci-envelope",
     "advisory-artifacts",
     "deferred-advisory",
-    "live-advisory-interface"
+    "live-advisory-interface",
+    "mcp-advisory"
   ],
   "platforms": [
     {
@@ -41,7 +42,8 @@
       "applies_to": [
         "ci-envelope",
         "advisory-artifacts",
-        "live-advisory-interface"
+        "live-advisory-interface",
+        "mcp-advisory"
       ],
       "support": {
         "status": "declared",
@@ -87,6 +89,20 @@
   ],
   "software": [
     {
+      "id": "mcp-sdk",
+      "kind": "library",
+      "version": {"scheme": "exact", "constraint": "2.2.0"},
+      "required": true,
+      "applies_to": ["mcp-advisory"],
+      "platforms": ["python-host"],
+      "installation": {
+        "method": "preinstalled",
+        "package": "mcp==2.2.0",
+        "source": "https://pypi.org/project/mcp/2.2.0/",
+        "instructions": "references/mcp-advisory.md"
+      }
+    },
+    {
       "id": "python",
       "kind": "runtime",
       "version": {
@@ -98,7 +114,8 @@
         "ci-envelope",
         "advisory-artifacts",
         "deferred-advisory",
-        "live-advisory-interface"
+        "live-advisory-interface",
+        "mcp-advisory"
       ],
       "platforms": [
         "python-host",
@@ -150,5 +167,18 @@
       ]
     }
   ],
-  "lockfiles": []
+  "lockfiles": [
+    {
+      "path": "requirements-jev-mcp.txt",
+      "sha256": "3afff8acad4a9a3cdd319f48843dfbb20d9eb38baf1e0f9db74ad05b157bcf1c",
+      "format": "pip-requirements",
+      "applies_to": ["mcp-advisory"]
+    },
+    {
+      "path": "requirements-jev-mcp-linux.txt",
+      "sha256": "7aac7dcd0abab5167ba03b401df295ae009d53a08079f8b95648d8d566a9deb5",
+      "format": "pip-requirements",
+      "applies_to": ["mcp-advisory"]
+    }
+  ]
 }

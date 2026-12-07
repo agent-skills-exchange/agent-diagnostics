@@ -20,8 +20,10 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y bubblewrap
           python3 -m venv "$RUNNER_TEMP/submission-test-venv"
-          "$RUNNER_TEMP/submission-test-venv/bin/python" -m pip install --require-hashes --no-deps --only-binary=:all: -r skills/harness-gauntlet/fixture-requirements.txt
+          "$RUNNER_TEMP/submission-test-venv/bin/python" -m pip install --require-hashes --no-deps --only-binary=:all: -r skills/harness-gauntlet/fixture-requirements.txt -r skills/log-analysis/requirements-jev-mcp-linux.txt
       - name: Offline source and actual sandbox regressions
         run: '"$RUNNER_TEMP/submission-test-venv/bin/python" -I -B -m unittest discover -s tests -v'
+      - name: Official pinned MCP SDK in-memory protocol (no listener or provider)
+        run: '"$RUNNER_TEMP/submission-test-venv/bin/python" -I -B -m unittest discover -s tests/protocol -v'
       - name: Managed scanner offline regression (no host services)
         run: python3 -I -B tests/managed/run_tests.py --mode unit --evidence-root "$RUNNER_TEMP/managed-scanner-unit"

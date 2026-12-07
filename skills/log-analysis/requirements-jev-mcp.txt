@@ -1,0 +1,2 @@
+# Official MCP Python SDK v2; exact pin keeps the Preloop adapter reproducible.
+mcp==2.2.0

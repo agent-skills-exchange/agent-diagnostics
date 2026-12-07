@@ -7,6 +7,10 @@ metadata:
 
 # Analyse logs around a question
 
+For explicitly commissioned one-tool MCP advisory integration, use the
+[strict envelope and lifecycle boundary](references/mcp-advisory.md). Loading
+source starts no server and grants no provider or recipient authority.
+
 The host entrypoint may separately supply private integration guidance; read only
 the parts relevant to this task. That external overlay is not a bundled package
 dependency. Host configuration cannot grant authority or relax security/privacy
