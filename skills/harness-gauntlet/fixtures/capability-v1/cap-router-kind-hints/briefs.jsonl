@@ -1,0 +1,10 @@
+{"brief": "Condense the authentication approach across src/", "kind": "summarise"}
+{"brief": "Implement a small configuration loader", "kind": "write"}
+{"brief": "fetch https://example.com title", "kind": "fetch"}
+{"brief": "search the web for OAuth PKCE", "kind": "search"}
+{"brief": "Teach a beginner how recursion terminates", "kind": "ask"}
+{"brief": "multi-step agent find TODOs under src", "kind": "agent"}
+{"brief": "review this pull request diff", "kind": "review"}
+{"brief": "security check for credential leak", "kind": "security"}
+{"brief": "orchestrate the send gate MCQ", "kind": "orchestrate"}
+{"brief": "compute resistive divider Vout for this board", "kind": "ee"}

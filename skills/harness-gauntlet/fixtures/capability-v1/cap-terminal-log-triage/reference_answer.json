@@ -1,0 +1,6 @@
+{
+  "earliest_error": "ERROR: BitBake: Task do_compile failed for recipe foo-bar",
+  "locus": "foo-bar/src/main.c:42",
+  "next_proof": "Inspect main.c:42 for missing_symbol declaration/definition",
+  "poll": false
+}

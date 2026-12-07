@@ -1,0 +1,6 @@
+NOTE: starting job
+WARNING: cache miss
+ERROR: BitBake: Task do_compile failed for recipe foo-bar
+  | foo-bar/src/main.c:42: undefined reference to `missing_symbol'
+NOTE: further noise should be ignored
+ERROR: later secondary failure (not first actionable)

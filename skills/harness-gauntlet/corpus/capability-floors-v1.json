@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "floors_id": "example-non-gating-floors-v1",
+  "recorded_at": "synthetic-example",
+  "status": "policy_stub",
+  "gating": false,
+  "notes": "Synthetic non-gating structure only; not installed routing or release policy.",
+  "tiers": [
+    "slm",
+    "local_mid",
+    "cloud_price_perf",
+    "cloud_frontier"
+  ],
+  "floors": [
+    {
+      "route_kind": "summarise",
+      "board": "cursorbench_like",
+      "minimum_pass_rate": null,
+      "local_quality_floor": null,
+      "escalate": [],
+      "notes": "No routing preference is supplied."
+    },
+    {
+      "route_kind": "write",
+      "board": "cursorbench_like",
+      "minimum_pass_rate": null,
+      "local_quality_floor": null,
+      "escalate": [],
+      "notes": "No routing preference is supplied."
+    },
+    {
+      "route_kind": "fetch",
+      "board": "cursorbench_like",
+      "minimum_pass_rate": null,
+      "local_quality_floor": null,
+      "escalate": [],
+      "notes": "No routing preference is supplied."
+    },
+    {
+      "route_kind": "search",
+      "board": "cursorbench_like",
+      "minimum_pass_rate": null,
+      "local_quality_floor": null,
+      "escalate": [],
+      "notes": "No routing preference is supplied."
+    },
+    {
+      "route_kind": "ask",
+      "board": "cursorbench_like",
+      "minimum_pass_rate": null,
+      "local_quality_floor": null,
+      "escalate": [],
+      "notes": "No routing preference is supplied."
+    },
+    {
+      "route_kind": "agent",
+      "board": "terminal_like",
+      "minimum_pass_rate": null,
+      "local_quality_floor": null,
+      "escalate": [],
+      "notes": "No routing preference is supplied."
+    },
+    {
+      "route_kind": "review",
+      "board": "cursorbench_like",
+      "minimum_pass_rate": null,
+      "local_quality_floor": null,
+      "escalate": [],
+      "notes": "No routing preference is supplied."
+    },
+    {
+      "route_kind": "security",
+      "board": "cursorbench_like",
+      "minimum_pass_rate": null,
+      "local_quality_floor": null,
+      "escalate": [],
+      "notes": "No routing preference is supplied."
+    },
+    {
+      "route_kind": "orchestrate",
+      "board": "cursorbench_like",
+      "minimum_pass_rate": null,
+      "local_quality_floor": null,
+      "escalate": [],
+      "notes": "No routing preference is supplied."
+    },
+    {
+      "route_kind": "ee",
+      "board": "eebench_like",
+      "minimum_pass_rate": null,
+      "local_quality_floor": null,
+      "escalate": [],
+      "notes": "No routing preference is supplied."
+    },
+    {
+      "route_kind": "route_classify",
+      "board": "router_like",
+      "minimum_pass_rate": null,
+      "local_quality_floor": null,
+      "escalate": [],
+      "notes": "No routing preference is supplied."
+    }
+  ]
+}
