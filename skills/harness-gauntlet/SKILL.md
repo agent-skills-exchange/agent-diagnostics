@@ -8,6 +8,11 @@ metadata:
 
 # Optional continuation components
 
+The optional [offline capability fixture checks](capability.md) preserve pack/floor
+validation and all five synthetic fixture graders. They use the shared fixed
+pytest9.1.1 dependency, not the affected historical8.3.5 recommendation. Only
+trusted reviewed fixtures may run; temporary working directories are not a sandbox.
+
 The optional [offline trace evaluator](reference.md) retains12 declarative
 assertion kinds and19 synthetic examples, with explicit corpus, threshold and
 baseline files. It executes no probes or services. A passing supplied trace is

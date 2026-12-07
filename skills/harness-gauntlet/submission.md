@@ -51,9 +51,12 @@ distinct models. Current code/report shapes are historical and conditional,
 not an installed routing policy. Report callbacks/path/custody and safe rendering
 remain caller dependencies; no hidden reference to private helpers is supplied.
 
-Python3.12+, pytest8.3.5 (original recommendation) and Linux Bubblewrap are explicit
-conditional dependencies; no host installation or dependency upgrade here.
-Local checks use already-installed Python3.14/pytest9.0.2/Bubblewrap. Exact pin and
+Python3.12+, shared pytest9.1.1 and Linux Bubblewrap are explicit conditional
+dependencies. The historical8.3.5 recommendation and previously tested9.0.2 are
+within CVE-2025-71176's reported affected range; the selected replacement is above
+the reported fixed9.0.3 release. [Fixture requirements](fixture-requirements.txt)
+pin the complete selected test-wheel closure by version/hash. No installed host
+environment changes automatically. Actual fixed-pin compatibility and
 kernel/platform qualification remain separate where untested. Supplied fixtures
 are three reviewed synthetic first-party files, not official benchmark content.
 Tests must preserve actual sandbox assertions and fail if available containment

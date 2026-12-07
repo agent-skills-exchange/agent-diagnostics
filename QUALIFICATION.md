@@ -332,4 +332,40 @@ not waived or transferred to this source-only profile. Supplied traces are
 assertions, not proof of actual authority, runtime security or captured actions.
 No installed caller, live probe, service, provider or private baseline changed.
 
+## Capability dependency repair — pre-publication qualification
+
+This section records the local repair state before any later source-publication
+decision. A subsequent exact-source exception would not turn a failed inspection
+into a passing scan or qualify installation. Its actual scope and delivery must
+be recorded separately; nothing in this qualification grants publication rights.
+
+The separately held offline capability profile is reconciled onto current main
+without overwriting later delivered source. All five graders, fifteen fixture
+files, seven original tests and fourteen boundary tests are preserved. Three new
+dependency regressions require one shared fixed pytest declaration, complete
+hash-pinned requirements matching the actual environment, and matching CI inputs.
+
+The historical pytest8.3.5 recommendation and previously tested9.0.2 are affected
+by CVE-2025-71176 according to the saved OSV records. This candidate selects9.1.1
+for both optional fixture and related submission checks. The six selected
+universal wheels were SHA256/size/metadata checked, then installed without index
+or dependency resolution in a disposable private venv. Their dependency check
+and all301 integrated tests pass on Python3.14.4/pytest9.1.1 with no skips. The
+changed dependency manifest validates. Actual fixed-pin CI has not run remotely;
+no cross-platform or Python3.12 qualification follows from the local run.
+
+The six exact versions were covered by the completed separate OSV metadata check
+without returned matches. This is not a vulnerability-free claim. Their external
+wheel licences remain in the private test environment; wheels are not vendored
+into this package. The full selected requirements are shipped as version/hash
+declarations only. Existing first-party licensing and synthetic fixtures remain.
+
+Recorded capability parser-completeness HIGH and scanner self-inspection hold
+remain; neither is waived or suppressed. Unchanged scanner historical-lock
+metadata still prevents a passing whole-collection schema claim. No new static
+scan or accepted inspection verdict is claimed, and no unchanged failed scan
+was retried. Local source review/testing is not independent or Preloop approval.
+Candidate only: no commit, push, PR, merge, installed caller/runtime change,
+release, scanner-control change or live model/service operation.
+
 Assisted-by: Briar

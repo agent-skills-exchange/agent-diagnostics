@@ -13,7 +13,8 @@
     "l1-orchestration",
     "observe-only-sensor",
     "explicit-sensor-http",
-    "offline-traces"
+    "offline-traces",
+    "offline-capability-fixtures"
   ],
   "platforms": [
     {
@@ -33,7 +34,8 @@
         "one-shot-replay",
         "observe-only-sensor",
         "explicit-sensor-http",
-        "offline-traces"
+        "offline-traces",
+        "offline-capability-fixtures"
       ],
       "support": {
         "status": "declared",
@@ -130,10 +132,12 @@
       "applies_to": [
         "submission-checks",
         "explicit-model-adapter",
-        "l1-orchestration"
+        "l1-orchestration",
+        "offline-capability-fixtures"
       ],
       "platforms": [
-        "linux-transport"
+        "linux-transport",
+        "python-host"
       ],
       "installation": {
         "method": "preinstalled",
@@ -147,19 +151,21 @@
       "kind": "library",
       "version": {
         "scheme": "exact",
-        "constraint": "8.3.5"
+        "constraint": "9.1.1"
       },
       "required": true,
       "applies_to": [
-        "submission-checks"
+        "submission-checks",
+        "offline-capability-fixtures"
       ],
       "platforms": [
-        "linux-transport"
+        "linux-transport",
+        "python-host"
       ],
       "installation": {
         "method": "preinstalled",
         "package": "pytest",
-        "source": "https://pypi.org/project/pytest/8.3.5/",
+        "source": "https://pypi.org/project/pytest/9.1.1/",
         "instructions": "submission.md"
       }
     },
@@ -188,5 +194,15 @@
   "skills": [],
   "network": [],
   "credentials": [],
-  "lockfiles": []
+  "lockfiles": [
+    {
+      "path": "fixture-requirements.txt",
+      "format": "pip-requirements",
+      "sha256": "810510d6d9014bc8b6952ccb2ad81e46ef1d7639646a653959e0f6cbe43882a0",
+      "applies_to": [
+        "submission-checks",
+        "offline-capability-fixtures"
+      ]
+    }
+  ]
 }

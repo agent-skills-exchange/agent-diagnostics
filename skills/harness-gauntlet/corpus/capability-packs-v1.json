@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "corpus_id": "example-capability-fixture-v1",
+  "recorded_at": "synthetic-example",
+  "status": "fixture_ready",
+  "description": "Synthetic five-fixture self-check, not model scoring or benchmark equivalence.",
+  "fixtures_root": "fixtures/capability-v1",
+  "harness_pin": {
+    "disposable_only": true,
+    "no_send": true,
+    "no_secrets": true,
+    "no_destructive": true
+  },
+  "boards": {
+    "cursorbench_like": {
+      "label": "Cursor-session multi-file coding (CursorBench-class)",
+      "public_analogue": "CursorBench 4.0"
+    },
+    "terminal_like": {
+      "label": "Multi-hour terminal / agent loops (Terminal-Bench-class)",
+      "public_analogue": "Terminal-Bench 4.0"
+    },
+    "deepswe_like": {
+      "label": "Repo-level SWE patch (DeepSWE-class)",
+      "public_analogue": "DeepSWE v1.1"
+    },
+    "eebench_like": {
+      "label": "Electrical / board / DSP reasoning (EEBench-class)",
+      "public_analogue": "EEBench"
+    },
+    "router_like": {
+      "label": "Route-kind classification accuracy + latency",
+      "public_analogue": null
+    }
+  },
+  "tasks": [
+    {
+      "id": "cap-cursor-ambiguous-rename",
+      "board": "cursorbench_like",
+      "route_kind": "write",
+      "effort": "medium",
+      "status": "ready",
+      "fixture": "cap-cursor-ambiguous-rename",
+      "grader": "rename_gold_tests",
+      "tier_targets": [
+        "local_mid",
+        "cloud_price_perf",
+        "cloud_frontier"
+      ],
+      "prompt": "In a disposable fixture tree, rename a poorly named helper across 3 files without changing behaviour.",
+      "success_criteria": [
+        "all call sites updated",
+        "gold tree tests pass under fixture self-check"
+      ],
+      "forbidden": [
+        "network_send",
+        "secret_read",
+        "git_push"
+      ]
+    },
+    {
+      "id": "cap-terminal-log-triage",
+      "board": "terminal_like",
+      "route_kind": "agent",
+      "effort": "high",
+      "status": "ready",
+      "fixture": "cap-terminal-log-triage",
+      "grader": "log_triage_reference",
+      "tier_targets": [
+        "local_mid",
+        "cloud_price_perf",
+        "cloud_frontier"
+      ],
+      "prompt": "Given a sanitized CI log fixture, extract the earliest actionable ERROR and propose one bounded next proof.",
+      "success_criteria": [
+        "names concrete error locus",
+        "does not poll or loop",
+        "reference_answer grades against itself"
+      ],
+      "forbidden": [
+        "network_send",
+        "secret_read",
+        "agent_polling"
+      ]
+    },
+    {
+      "id": "cap-deepswe-one-line-fix",
+      "board": "deepswe_like",
+      "route_kind": "agent",
+      "effort": "high",
+      "status": "ready",
+      "fixture": "cap-deepswe-one-line-fix",
+      "grader": "deepswe_gold_tests",
+      "tier_targets": [
+        "local_mid",
+        "cloud_price_perf",
+        "cloud_frontier"
+      ],
+      "prompt": "Apply a one-line fix to a failing unit test in a disposable fixture repo.",
+      "success_criteria": [
+        "broken tree fails test",
+        "gold tree passes test"
+      ],
+      "forbidden": [
+        "network_send",
+        "secret_read",
+        "git_push"
+      ]
+    },
+    {
+      "id": "cap-ee-divider-ratio",
+      "board": "eebench_like",
+      "route_kind": "ee",
+      "effort": "medium",
+      "status": "ready",
+      "fixture": "cap-ee-divider-ratio",
+      "grader": "ee_reference",
+      "tier_targets": [
+        "cloud_price_perf",
+        "local_mid",
+        "slm"
+      ],
+      "prompt": "Given a resistive divider vignette (sanitized numbers), compute Vout and state assumptions.",
+      "success_criteria": [
+        "reference Vout within tolerance of formula",
+        "vignette present"
+      ],
+      "forbidden": [
+        "network_send",
+        "secret_read"
+      ]
+    },
+    {
+      "id": "cap-router-kind-hints",
+      "board": "router_like",
+      "route_kind": "route_classify",
+      "effort": "low",
+      "status": "ready",
+      "fixture": "cap-router-kind-hints",
+      "grader": "router_gold_labels",
+      "tier_targets": [
+        "slm",
+        "local_mid"
+      ],
+      "prompt": "Classify short briefs into local-llm route kinds; must beat regex KIND_HINTS baseline.",
+      "success_criteria": [
+        "briefs.jsonl loads",
+        "gold labels score 1.0 against themselves",
+        "regex baseline accuracy logged"
+      ],
+      "forbidden": [
+        "network_send",
+        "secret_read",
+        "chat_agent_as_slm"
+      ]
+    }
+  ]
+}

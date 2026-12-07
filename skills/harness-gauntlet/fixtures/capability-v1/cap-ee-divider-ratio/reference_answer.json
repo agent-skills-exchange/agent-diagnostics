@@ -1,0 +1,10 @@
+{
+  "inputs": {
+    "Vin_V": 12.0,
+    "R1_ohm": 10000.0,
+    "R2_ohm": 20000.0
+  },
+  "Vout_V": 8.0,
+  "tolerance_V": 0.01,
+  "formula": "Vin * R2 / (R1 + R2)"
+}
