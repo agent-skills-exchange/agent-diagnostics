@@ -340,7 +340,11 @@
     },
     {
       "path": "upstream.2.13.7.lock.json",
-      "sha256": "0731ff497ec30d0c9351617b49c031a389c79f5b5ba1d874d608283db2f1aa58"
+      "sha256": "0731ff497ec30d0c9351617b49c031a389c79f5b5ba1d874d608283db2f1aa58",
+      "format": "reviewed-upstream-source",
+      "applies_to": [
+        "reviewed-source-changes"
+      ]
     }
   ]
 }
